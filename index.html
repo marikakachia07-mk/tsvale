@@ -37,10 +37,6 @@
       --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 16px 38px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 26px 60px rgba(15, 23, 42, 0.16);
-      --radius-xl: 44px;
-      --radius-lg: 34px;
-      --radius-md: 26px;
-      --radius-sm: 999px;
       --font-display: 'Noto Sans Georgian', 'Inter', sans-serif;
       --font-body: 'Noto Sans Georgian', 'Inter', sans-serif;
     }
@@ -300,7 +296,6 @@
     .matcher-actions { display: flex; gap: 8px; margin-top: 10px; }
     .matcher-actions .btn { flex: 1; }
 
-    /* Tools Guide Strip */
     .tools-strip { padding: 10px 0 20px; }
 
     .tools-panel {
@@ -331,17 +326,11 @@
     .tool-group:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
     .tool-group-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
 
-    .group-photo-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .group-thumb {
+    .group-photo-single {
       width: 100%;
-      height: 58px;
+      height: 112px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 18px;
       border: 1px solid var(--border);
       display: block;
       background: var(--surface-soft);
@@ -428,59 +417,29 @@
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
 
     .card-visual {
-      height: 176px;
+      height: 196px;
       background: var(--card-vis-grad);
       border-radius: 28px;
       margin: 12px 12px 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
-      padding: 8px;
       overflow: hidden;
-    }
-
-    .card-gallery {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 5px;
-      border-radius: 22px;
-      overflow: hidden;
-    }
-
-    .card-gallery .g-main {
-      grid-row: 1 / 3;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .card-gallery .g-sub {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
     }
 
     .card-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 22px;
       display: block;
       cursor: zoom-in;
+      transition: transform 0.25s ease;
     }
+
+    .card:hover .card-photo { transform: scale(1.02); }
 
     .photo-count-badge {
       position: absolute;
-      bottom: 14px;
-      right: 14px;
+      bottom: 12px;
+      right: 12px;
       z-index: 2;
       background: rgba(15, 23, 42, 0.78);
       color: #ffffff;
@@ -494,8 +453,8 @@
 
     .condition-tag {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 2;
       padding: 4px 12px;
       border-radius: 999px;
@@ -511,8 +470,8 @@
 
     .category-tag {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       z-index: 2;
       padding: 4px 12px;
       border-radius: 999px;
@@ -696,6 +655,13 @@
       gap: 12px;
     }
 
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .lightbox-img {
       width: 100%;
       max-height: 62vh;
@@ -703,6 +669,27 @@
       border-radius: 22px;
       display: block;
     }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
 
     .lightbox-thumbs {
       display: flex;
@@ -770,7 +757,7 @@
       <a href="#" class="brand">
         <div class="brand-mark">
           <img
-            src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22128%22%20viewBox%3D%220%200%20160%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d9488%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22shine%22%20cx%3D%2230%25%22%20cy%3D%2222%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.38%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23g1%29%22/%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23shine%29%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22%23ccfbf1%22%20fill-opacity%3D%220.18%22/%3E%3Cpath%20d%3D%22M34%2046H110M92%2028L112%2046L92%2064%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M126%2082H50M68%2064L48%2082L68%20100%22%20stroke%3D%22%23ccfbf1%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E"
+            src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22128%22%20viewBox%3D%220%200%20160%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d9488%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22shine%22%20cx%3D%2230%25%22%20cy%3D%2222%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.38%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23g1%29%22/%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23shine%29%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22%23ccfbf1%22%20fill-opacity%3D%220.18%22/%3E%3Cpath%20d%3D%22M34%2046H110M92%2028L112%2046L92%2064%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M126%2082H50M68%2064L48%2082L68%20100%22%20stroke%3D%22%23ccfbf1%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E"
             alt="Tsvale Logo"
             class="brand-logo-photo"
           />
@@ -816,7 +803,7 @@
             <div class="hero-stats">
               <div class="stat-chip" data-i18n="statCats">🔌 <strong>9</strong> ტექნიკის კატეგორია</div>
               <div class="stat-chip" data-i18n="statTools">🛠️ <strong>მრავალფეროვანი</strong> ხელსაწყოები</div>
-              <div class="stat-chip" data-i18n="statPhotos">📸 <strong>მრავალფოტოიანი</strong> ბარათები</div>
+              <div class="stat-chip" data-i18n="statPhotos">📸 <strong>შესაბამისი</strong> ფოტოები ბარათებში</div>
             </div>
           </div>
 
@@ -854,7 +841,7 @@
           <div class="tools-top">
             <div>
               <h2 data-i18n="toolsGuideTitle">ხელსაწყოების ჩამონათვალი და ფოტოები</h2>
-              <p data-i18n="toolsGuideSub">თითოეულ ბლოკში დამატებულია სხვადასხვა ფოტო და ხელსაწყოები</p>
+              <p data-i18n="toolsGuideSub">თითოეულ ბლოკში დამატებულია ცალკე ფოტო და ხელსაწყოები</p>
             </div>
             <button type="button" class="btn btn-outline" id="filterToolsBtn" data-i18n="viewToolsBtn">ხელსაწყოების ნახვა →</button>
           </div>
@@ -862,41 +849,25 @@
           <div class="tools-groups">
             <div class="tool-group">
               <div class="tool-group-title" data-i18n="group1Title">🔩 ბურღვა და ხრახნი</div>
-              <div class="group-photo-strip">
-                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80" alt="Drill" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=400&q=80" alt="Driver" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Hammer drill" class="group-thumb" loading="lazy" />
-              </div>
+              <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80" alt="Drill" class="group-photo-single" loading="lazy" />
               <div class="tool-line" data-i18n="group1Line1"><strong>1-ლი ხაზი:</strong> დრელი, შურუპავიორტი, პერფორატორი, იმპაქტ-დრაივერი, ქანჩის გასაღები.</div>
               <div class="tool-line" data-i18n="group1Line2"><strong>2-ე ხაზი:</strong> ბურღების კომპლექტი, ბიტების კომპლექტი, აკუმულატორი, დამტენი, პატრონა.</div>
             </div>
             <div class="tool-group">
               <div class="tool-group-title" data-i18n="group2Title">⚙️ ჭრა და ხეხვა</div>
-              <div class="group-photo-strip">
-                <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=400&q=80" alt="Grinder" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&q=80" alt="Saw and tools" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80" alt="Power tool" class="group-thumb" loading="lazy" />
-              </div>
+              <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=600&q=80" alt="Grinder" class="group-photo-single" loading="lazy" />
               <div class="tool-line" data-i18n="group2Line1"><strong>1-ლი ხაზი:</strong> ბარგალკა, ლობზიკი, ცირკულარული ხერხი, ტორსული ხერხი, საბელიანი ხერხი.</div>
               <div class="tool-line" data-i18n="group2Line2"><strong>2-ე ხაზი:</strong> ორბიტალური სახეხი, ლენტური სახეხი, რენოვატორი, ფრეზერი, ჭრის/ხეხვის დისკები.</div>
             </div>
             <div class="tool-group">
               <div class="tool-group-title" data-i18n="group3Title">📐 გაზომვა და დონე</div>
-              <div class="group-photo-strip">
-                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Measurement" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=400&q=80" alt="Level" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&q=80" alt="Instruments" class="group-thumb" loading="lazy" />
-              </div>
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Measurement" class="group-photo-single" loading="lazy" />
               <div class="tool-line" data-i18n="group3Line1"><strong>1-ლი ხაზი:</strong> ლაზერული ნიველირი, ლაზერული მანძილმზომი, თარაზო, რულეტკა, შტანგენფარგალი.</div>
               <div class="tool-line" data-i18n="group3Line2"><strong>2-ე ხაზი:</strong> კაბელის/ლითონის დეტექტორი, გოჭი, გონიო, სამფეხი შტატივი, ლაზერული სათვალე.</div>
             </div>
             <div class="tool-group">
               <div class="tool-group-title" data-i18n="group4Title">🧰 სახელოსნო და შედუღება</div>
-              <div class="group-photo-strip">
-                <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&q=80" alt="Workshop" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80" alt="Equipment" class="group-thumb" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Workbench" class="group-thumb" loading="lazy" />
-              </div>
+              <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80" alt="Workshop" class="group-photo-single" loading="lazy" />
               <div class="tool-line" data-i18n="group4Line1"><strong>1-ლი ხაზი:</strong> სვარკის აპარატი, კომპრესორი, თერმული ფენი, სარჩილავი, მარწუხი, ჩაქუჩი.</div>
               <div class="tool-line" data-i18n="group4Line2"><strong>2-ე ხაზი:</strong> ქეისი, ორგანაიზერი, ხელის ხერხი, ქლიბი, სატეხი, ბრტყელტუჩა, სახრახნისი.</div>
             </div>
@@ -1050,7 +1021,11 @@
         <h3 id="lightboxTitle">ფოტოები</h3>
         <button type="button" class="close-btn" id="closeLightboxBtn" aria-label="Close">✕</button>
       </div>
-      <img id="lightboxMainImg" src="" alt="" class="lightbox-img" />
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="prevPhotoBtn" aria-label="Previous photo">‹</button>
+        <img id="lightboxMainImg" src="" alt="" class="lightbox-img" />
+        <button type="button" class="lightbox-nav next" id="nextPhotoBtn" aria-label="Next photo">›</button>
+      </div>
       <div class="lightbox-thumbs" id="lightboxThumbs"></div>
     </div>
   </div>
@@ -1072,7 +1047,7 @@
         heroDesc: "გაქვს ტელევიზორი, ლეპტოპი, სმარტფონი, კონსოლი, დრელი, ბარგალკა, პერფორატორი ან სხვა ხელსაწყო? გაცვალე სასურველ ტექნიკასა თუ ხელსაწყოში მარტივად და სწრაფად.",
         statCats: "🔌 <strong>9</strong> ტექნიკის კატეგორია",
         statTools: "🛠️ <strong>მრავალფეროვანი</strong> ხელსაწყოები",
-        statPhotos: "📸 <strong>მრავალფოტოიანი</strong> ბარათები",
+        statPhotos: "📸 <strong>შესაბამისი</strong> ფოტოები ბარათებში",
         matcherTitle: "სწრაფი გაცვლის მოძებნა",
         matcherSub: "მიუთითე ნივთი, მდგომარეობა და სასურველი გაცვლა",
         myItemLabel: "ჩემი ნივთი მაქვს:",
@@ -1081,7 +1056,7 @@
         findMatchesBtn: "შესატყვისების ნახვა",
         resetBtn: "გასუფთავება",
         toolsGuideTitle: "ხელსაწყოების ჩამონათვალი და ფოტოები",
-        toolsGuideSub: "თითოეულ ბლოკში დამატებულია სხვადასხვა ფოტო და ხელსაწყოები",
+        toolsGuideSub: "თითოეულ ბლოკში დამატებულია ცალკე ფოტო და ხელსაწყოები",
         viewToolsBtn: "ხელსაწყოების ნახვა →",
         group1Title: "🔩 ბურღვა და ხრახნი",
         group1Line1: "<strong>1-ლი ხაზი:</strong> დრელი, შურუპავიორტი, პერფორატორი, იმპაქტ-დრაივერი, ქანჩის გასაღები.",
@@ -1163,7 +1138,7 @@
         heroDesc: "Got a TV, laptop, smartphone, console, drill, angle grinder, rotary hammer, or another tool? Swap it for the gear or tool you want quickly and easily.",
         statCats: "🔌 <strong>9</strong> Tech Categories",
         statTools: "🛠️ <strong>Wide</strong> Tool Selection",
-        statPhotos: "📸 <strong>Multi-Photo</strong> Cards",
+        statPhotos: "📸 <strong>Matching</strong> Photos Per Card",
         matcherTitle: "Quick Swap Finder",
         matcherSub: "Pick what you have, condition, and what you want",
         myItemLabel: "I have:",
@@ -1172,7 +1147,7 @@
         findMatchesBtn: "Find Matches",
         resetBtn: "Reset",
         toolsGuideTitle: "Tools Guide & Photos",
-        toolsGuideSub: "Each group includes photos and tool lists",
+        toolsGuideSub: "Each group includes a single photo and tool lists",
         viewToolsBtn: "View Tools →",
         group1Title: "🔩 Drilling & Fastening",
         group1Line1: "<strong>Line 1:</strong> Drill, cordless driver, rotary hammer, impact driver, impact wrench.",
@@ -1309,15 +1284,28 @@
       { value: "ხელსაწყოები", ka: "ნებისმიერ ხელსაწყოში", en: "Any Tool" }
     ];
 
+    const PHOTO_BANK = {
+      tv: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
+      drill: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
+      grinder: "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
+      laptop: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+      console: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80",
+      monitor: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+      phone: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      camera: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+      audio: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      watch: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+      measure: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+      boschLaser: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22%23f1f5f9%22/%3E%3Cg%20transform%3D%22translate%28215%2C65%29%22%3E%3Cpath%20d%3D%22M95%2015%20L270%2015%20L325%2075%20L325%20315%20L265%20370%20L65%20370%20L20%20315%20L20%20105%20Z%22%20fill%3D%22%231e293b%22/%3E%3Cpath%20d%3D%22M115%20115%20L295%20115%20L295%20245%20L115%20285%20Z%22%20fill%3D%22%230369a1%22/%3E%3Crect%20x%3D%22145%22%20y%3D%2242%22%20width%3D%2295%22%20height%3D%2232%22%20rx%3D%2210%22%20fill%3D%22%23dc2626%22/%3E%3Ctext%20x%3D%22148%22%20y%3D%22168%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22800%22%3EBOSCH%3C/text%3E%3Ctext%20x%3D%22148%22%20y%3D%22198%22%20fill%3D%22%23e0f2fe%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%3EProfessional%20GLL%202-15%20G%3C/text%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22244%22%20r%3D%2211%22%20fill%3D%22%2322c55e%22/%3E%3Ctext%20x%3D%22182%22%20y%3D%22246%22%20fill%3D%22%23bbf7d0%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22800%22%3EGREENLASER%3C/text%3E%3C/g%3E%3C/svg%3E",
+      workshop: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
+      tablet: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80"
+    };
+
     const initialItems = [
       {
         id: 1,
         title: { ka: 'LG 50" 4K UHD Smart TV', en: 'LG 50" 4K UHD Smart TV' },
-        photos: [
-          "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1571415004248-26c15618a090?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.tv, PHOTO_BANK.monitor],
         category: "ტელევიზორები",
         condition: "იდეალური",
         wants: { ka: 'ლეპტოპში, 27" მონიტორში ან ხელსაწყოებში', en: 'Laptop, 27" monitor, or power tools' },
@@ -1329,11 +1317,7 @@
       {
         id: 2,
         title: { ka: "Bosch GSB 18V უსადენო დრელ-შურუპავიორტი", en: "Bosch GSB 18V Cordless Combi Drill" },
-        photos: [
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.drill, PHOTO_BANK.workshop],
         category: "ხელსაწყოები",
         condition: "კარგი",
         wants: { ka: "სმარტფონში, პლანშეტში ან აუდიოტექნიკაში", en: "Smartphone, tablet, or audio gear" },
@@ -1345,11 +1329,7 @@
       {
         id: 3,
         title: { ka: "Makita GA5030R კუთხსახეხი (ბარგალკა, 125mm)", en: "Makita GA5030R Angle Grinder (125mm)" },
-        photos: [
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.grinder, PHOTO_BANK.workshop],
         category: "ხელსაწყოები",
         condition: "საშუალო",
         wants: { ka: "მონიტორში, ლაზერულ ნიველირში ან სხვა ხელსაწყოში", en: "Monitor, laser level, or another tool" },
@@ -1361,11 +1341,7 @@
       {
         id: 4,
         title: { ka: "Lenovo IdeaPad Slim 3 (Ryzen 5, 16GB, 512GB)", en: "Lenovo IdeaPad Slim 3 (Ryzen 5, 16GB, 512GB)" },
-        photos: [
-          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.laptop, PHOTO_BANK.monitor],
         category: "ლეპტოპები",
         condition: "იდეალური",
         wants: { ka: "Smart TV-ში ან ხელსაწყოებში", en: "Smart TV or power tools" },
@@ -1377,11 +1353,7 @@
       {
         id: 5,
         title: { ka: "PlayStation 5 Disc Edition + 2 ჯოისტიკით", en: "PlayStation 5 Disc Edition + 2 Controllers" },
-        photos: [
-          "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1605901309584-818e25196602?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.console, PHOTO_BANK.tv],
         category: "კონსოლები",
         condition: "კარგი",
         wants: { ka: "სმარტფონში, ლეპტოპში ან დიდ მონიტორში", en: "Smartphone, laptop, or large monitor" },
@@ -1393,11 +1365,7 @@
       {
         id: 6,
         title: { ka: 'Dell 27" IPS 144Hz Gaming მონიტორი', en: 'Dell 27" IPS 144Hz Gaming Monitor' },
-        photos: [
-          "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.monitor, PHOTO_BANK.laptop],
         category: "მონიტორები",
         condition: "იდეალური",
         wants: { ka: "კონსოლში, ტელევიზორში ან ხელსაწყოებში", en: "Console, TV, or power tools" },
@@ -1409,11 +1377,7 @@
       {
         id: 7,
         title: { ka: "iPhone 14 128GB Midnight", en: "iPhone 14 128GB Midnight" },
-        photos: [
-          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1592286927505-1def25115558?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.phone, PHOTO_BANK.watch],
         category: "სმარტფონები",
         condition: "იდეალური",
         wants: { ka: "ლეპტოპში, კონსოლში ან ხელსაწყოებში", en: "Laptop, console, or power tools" },
@@ -1425,11 +1389,7 @@
       {
         id: 8,
         title: { ka: "Canon EOS 2000D + 18-55mm ობიექტივი", en: "Canon EOS 2000D + 18-55mm Lens" },
-        photos: [
-          "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.camera, PHOTO_BANK.tablet],
         category: "კამერები",
         condition: "კარგი",
         wants: { ka: "პლანშეტში, სმარტფონში ან აუდიოტექნიკაში", en: "Tablet, smartphone, or audio gear" },
@@ -1441,11 +1401,7 @@
       {
         id: 9,
         title: { ka: "Sony WH-1000XM4 უსადენო ყურსასმენი", en: "Sony WH-1000XM4 Wireless Headphones" },
-        photos: [
-          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.audio, PHOTO_BANK.phone],
         category: "აუდიო",
         condition: "იდეალური",
         wants: { ka: "სმარტსაათში, მონიტორში ან ხელსაწყოებში", en: "Smartwatch, monitor, or power tools" },
@@ -1457,11 +1413,7 @@
       {
         id: 10,
         title: { ka: "Apple Watch SE 40mm GPS", en: "Apple Watch SE 40mm GPS" },
-        photos: [
-          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.watch, PHOTO_BANK.phone],
         category: "სმარტსაათები",
         condition: "კარგი",
         wants: { ka: "ყურსასმენში, პლანშეტში ან ხელსაწყოში", en: "Headphones, tablet, or tool" },
@@ -1473,11 +1425,7 @@
       {
         id: 11,
         title: { ka: "Bosch GLL 2-15 G ლაზერული ნიველირი", en: "Bosch GLL 2-15 G Cross Line Laser" },
-        photos: [
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.boschLaser, PHOTO_BANK.measure],
         category: "ხელსაწყოები",
         condition: "იდეალური",
         wants: { ka: "პერფორატორში, ლობზიკში ან სხვა ხელსაწყოში", en: "Rotary hammer, jigsaw, or another tool" },
@@ -1489,11 +1437,7 @@
       {
         id: 12,
         title: { ka: "DeWalt 16oz ლითონის ჩაქუჩი", en: "DeWalt 16oz Rip Claw Hammer" },
-        photos: [
-          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.workshop, PHOTO_BANK.drill],
         category: "ხელსაწყოები",
         condition: "კარგი",
         wants: { ka: "ბურღების კომპლექტში, თარაზოში ან ხელსაწყოში", en: "Drill bit set, level, or another tool" },
@@ -1505,11 +1449,7 @@
       {
         id: 13,
         title: { ka: "DeWalt DCD771 უსადენო დრელი + აკუმულატორი", en: "DeWalt DCD771 Cordless Drill + Battery" },
-        photos: [
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.drill, PHOTO_BANK.grinder],
         category: "ხელსაწყოები",
         condition: "იდეალური",
         wants: { ka: "პერფორატორში, ცირკულარულ ხერხში ან ლეპტოპში", en: "Rotary hammer, circular saw, or laptop" },
@@ -1521,11 +1461,7 @@
       {
         id: 14,
         title: { ka: "Bosch GBH 2-26 DRE პერფორატორი (SDS-plus)", en: "Bosch GBH 2-26 DRE Rotary Hammer (SDS-plus)" },
-        photos: [
-          "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.grinder, PHOTO_BANK.measure],
         category: "ხელსაწყოები",
         condition: "კარგი",
         wants: { ka: "სვარკის აპარატში, კომპრესორში ან სმარტფონში", en: "Welder, compressor, or smartphone" },
@@ -1537,11 +1473,7 @@
       {
         id: 15,
         title: { ka: "Makita ელექტრო ლობზიკი + საჭრელი პირები", en: "Makita Electric Jigsaw + Blades" },
-        photos: [
-          "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.workshop, PHOTO_BANK.drill],
         category: "ხელსაწყოები",
         condition: "კარგი",
         wants: { ka: "ორბიტალურ სახეხში, თარაზოში ან ყურსასმენში", en: "Orbital sander, level, or headphones" },
@@ -1553,11 +1485,7 @@
       {
         id: 16,
         title: { ka: 'iPad Air 10.9" 64GB Wi-Fi', en: 'iPad Air 10.9" 64GB Wi-Fi' },
-        photos: [
-          "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=800&q=80"
-        ],
+        photos: [PHOTO_BANK.tablet, PHOTO_BANK.laptop],
         category: "პლანშეტები",
         condition: "იდეალური",
         wants: { ka: "ლეპტოპში, მონიტორში ან კამერაში", en: "Laptop, monitor, or camera" },
@@ -1575,6 +1503,9 @@
     let activeCondition = "all";
     let matchFilter = { myItem: "", wantCategory: "" };
     let selectedTargetItem = null;
+    let lightboxPhotos = [];
+    let lightboxTitleBase = "";
+    let lightboxIndex = 0;
 
     const categoryPillsEl = document.getElementById("categoryPills");
     const itemsGridEl = document.getElementById("itemsGrid");
@@ -1731,38 +1662,17 @@
     function getItemPhotos(item) {
       if (Array.isArray(item.photos) && item.photos.length) return item.photos;
       if (item.photo) return [item.photo];
-      return [];
+      return [PHOTO_BANK.measure];
     }
 
     function getItemVisualHtml(item) {
       const photos = getItemPhotos(item);
       const title = escapeHtml(locField(item.title));
-      if (photos.length >= 3) {
-        return `
-          <div class="card-gallery" data-gallery-id="${item.id}">
-            <img src="${escapeHtml(photos[0])}" alt="${title} 1" class="g-main" data-photo-idx="0" loading="lazy" />
-            <img src="${escapeHtml(photos[1])}" alt="${title} 2" class="g-sub" data-photo-idx="1" loading="lazy" />
-            <img src="${escapeHtml(photos[2])}" alt="${title} 3" class="g-sub" data-photo-idx="2" loading="lazy" />
-          </div>
-          <span class="photo-count-badge">📷 ${photos.length}</span>
-        `;
-      }
-      if (photos.length === 2) {
-        return `
-          <div class="card-gallery" data-gallery-id="${item.id}" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr;">
-            <img src="${escapeHtml(photos[0])}" alt="${title} 1" class="g-main" style="grid-row:auto;" data-photo-idx="0" loading="lazy" />
-            <img src="${escapeHtml(photos[1])}" alt="${title} 2" class="g-sub" data-photo-idx="1" loading="lazy" />
-          </div>
-          <span class="photo-count-badge">📷 2</span>
-        `;
-      }
-      if (photos.length === 1) {
-        return `
-          <img src="${escapeHtml(photos[0])}" alt="${title}" class="card-photo" data-gallery-id="${item.id}" data-photo-idx="0" loading="lazy" />
-          <span class="photo-count-badge">📷 1</span>
-        `;
-      }
-      return `<img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="${title}" class="card-photo" loading="lazy" />`;
+      const countBadge = photos.length > 1 ? `<span class="photo-count-badge">📷 ${photos.length}</span>` : "";
+      return `
+        <img src="${escapeHtml(photos[0])}" alt="${title}" class="card-photo" data-gallery-id="${item.id}" data-photo-idx="0" loading="lazy" />
+        ${countBadge}
+      `;
     }
 
     function renderCategoryPills() {
@@ -1876,28 +1786,35 @@
       renderItems();
     }
 
-    // Lightbox logic
     const lightboxBackdrop = document.getElementById("lightboxBackdrop");
     const lightboxMainImg = document.getElementById("lightboxMainImg");
     const lightboxThumbs = document.getElementById("lightboxThumbs");
     const lightboxTitle = document.getElementById("lightboxTitle");
+    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+
+    function updateLightboxSlide(idx) {
+      if (!lightboxPhotos.length) return;
+      lightboxIndex = (idx + lightboxPhotos.length) % lightboxPhotos.length;
+      lightboxMainImg.src = lightboxPhotos[lightboxIndex];
+      lightboxMainImg.alt = `${lightboxTitleBase} ${lightboxIndex + 1}`;
+      lightboxTitle.textContent = `${lightboxTitleBase} (${lightboxIndex + 1}/${lightboxPhotos.length})`;
+      lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((th, i) => {
+        th.classList.toggle("active", i === lightboxIndex);
+      });
+      const showNav = lightboxPhotos.length > 1;
+      prevPhotoBtn.style.display = showNav ? "grid" : "none";
+      nextPhotoBtn.style.display = showNav ? "grid" : "none";
+    }
 
     function openLightbox(item, startIdx = 0) {
-      const photos = getItemPhotos(item);
-      if (!photos.length) return;
-      const title = locField(item.title);
-      lightboxTitle.textContent = `${title} (${photos.length} ${t("photosSuffix")})`;
-      const setPhoto = (idx) => {
-        lightboxMainImg.src = photos[idx];
-        lightboxMainImg.alt = `${title} ${idx + 1}`;
-        lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((th, i) => {
-          th.classList.toggle("active", i === idx);
-        });
-      };
-      lightboxThumbs.innerHTML = photos.map((src, idx) =>
+      lightboxPhotos = getItemPhotos(item);
+      if (!lightboxPhotos.length) return;
+      lightboxTitleBase = locField(item.title);
+      lightboxThumbs.innerHTML = lightboxPhotos.map((src, idx) =>
         `<img src="${escapeHtml(src)}" alt="${idx + 1}" class="lightbox-thumb ${idx === startIdx ? "active" : ""}" data-idx="${idx}" />`
       ).join("");
-      setPhoto(startIdx);
+      updateLightboxSlide(startIdx);
       lightboxBackdrop.classList.add("open");
       lightboxBackdrop.setAttribute("aria-hidden", "false");
     }
@@ -1907,15 +1824,13 @@
       lightboxBackdrop.setAttribute("aria-hidden", "true");
     }
 
+    prevPhotoBtn.addEventListener("click", () => updateLightboxSlide(lightboxIndex - 1));
+    nextPhotoBtn.addEventListener("click", () => updateLightboxSlide(lightboxIndex + 1));
+
     lightboxThumbs.addEventListener("click", (e) => {
       const th = e.target.closest("[data-idx]");
       if (!th) return;
-      const idx = Number(th.dataset.idx);
-      const imgs = Array.from(lightboxThumbs.querySelectorAll(".lightbox-thumb")).map((el) => el.src);
-      if (imgs[idx]) {
-        lightboxMainImg.src = imgs[idx];
-        lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((el, i) => el.classList.toggle("active", i === idx));
-      }
+      updateLightboxSlide(Number(th.dataset.idx));
     });
 
     document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
@@ -2100,8 +2015,13 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (lightboxBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") updateLightboxSlide(lightboxIndex - 1);
+        if (e.key === "ArrowRight") updateLightboxSlide(lightboxIndex + 1);
+        return;
+      }
       if (e.key === "Escape") {
-        if (lightboxBackdrop.classList.contains("open")) closeLightbox();
         if (swapModalBackdrop.classList.contains("open")) closeSwapModal();
         if (addModalBackdrop.classList.contains("open")) closeAddModal();
       }

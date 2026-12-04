@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">ცვალე — ელექტროტექნიკისა და ხელსაწყოების გაცვლა</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --bg-glow-1: rgba(14, 165, 233, 0.11);
+      --bg-glow-2: rgba(20, 184, 166, 0.10);
+      --bg-glow-3: rgba(2, 132, 199, 0.05);
+      --surface: #ffffff;
+      --surface-tint: #f8fbfe;
+      --surface-soft: #eef4f9;
+      --header-bg: rgba(255, 255, 255, 0.84);
+      --header-border: rgba(226, 232, 240, 0.85);
+      --hero-grad: linear-gradient(135deg, #ffffff 0%, #f2f9ff 55%, #f1fcf9 100%);
+      --card-vis-grad: linear-gradient(135deg, #eff8ff 0%, #f8fafc 58%, #eefcf8 100%);
+      --tool-group-grad: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 38px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 26px 60px rgba(15, 23, 42, 0.16);
+      --font-display: 'Noto Sans Georgian', 'Inter', sans-serif;
+      --font-body: 'Noto Sans Georgian', 'Inter', sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-glow-1: rgba(14, 165, 233, 0.14);
+      --bg-glow-2: rgba(20, 184, 166, 0.12);
+      --bg-glow-3: rgba(56, 189, 248, 0.06);
+      --surface: #111827;
+      --surface-tint: #162033;
+      --surface-soft: #1e293b;
+      --header-bg: rgba(11, 17, 32, 0.85);
+      --header-border: rgba(51, 65, 85, 0.75);
+      --hero-grad: linear-gradient(135deg, #111827 0%, #132238 55%, #10292b 100%);
+      --card-vis-grad: linear-gradient(135deg, #13253b 0%, #172033 58%, #102a2c 100%);
+      --tool-group-grad: linear-gradient(180deg, #131c2e 0%, #0f172a 100%);
+      --ink: #f1f5f9;
+      --ink-muted: #cbd5e1;
+      --ink-light: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --border: #1e293b;
+      --border-strong: #334155;
+      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    h1, h2, h3, .brand-name, .matcher-title, .modal-head h3, .badge-pill, .pill.active, .btn-primary {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 6%, var(--bg-glow-1), transparent 40%),
+        radial-gradient(circle at 90% 12%, var(--bg-glow-2), transparent 42%),
+        radial-gradient(circle at 50% 95%, var(--bg-glow-3), transparent 50%);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--header-border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); min-width: 0; }
+
+    .brand-mark {
+      width: 54px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.24);
+      padding: 3px;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .brand:hover .brand-mark { transform: translateY(-1px) scale(1.03); box-shadow: 0 14px 26px rgba(2, 132, 199, 0.3); }
+    .brand-logo-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block; }
+    .brand-text { display: flex; flex-direction: column; overflow: hidden; }
+    .brand-name { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--ink-light); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { text-decoration: none; color: var(--ink-muted); font-weight: 600; font-size: 0.9rem; transition: color 0.2s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .util-controls { display: flex; align-items: center; gap: 8px; }
+
+    .icon-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .icon-toggle-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-tint);
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 12px 24px rgba(2, 132, 199, 0.3); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); background: var(--surface-tint); color: var(--accent); }
+
+    .hero { padding: 38px 0 24px; }
+
+    .hero-box {
+      background: var(--hero-grad);
+      border: 1px solid var(--border);
+      border-radius: 46px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.28fr 1.02fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -110px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.12), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 14px; }
+    .hero h1 span { background: linear-gradient(135deg, #0284c7, #14b8a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--ink-muted); font-size: 0.98rem; margin-bottom: 22px; max-width: 56ch; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .stat-chip strong { color: var(--ink); font-weight: 800; }
+
+    .matcher-card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matcher-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+    .matcher-sub { font-size: 0.84rem; color: var(--ink-light); margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+
+    .select, .input, .textarea {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .textarea { border-radius: 24px; padding: 12px 18px; }
+    .select:focus, .input:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
+    .matcher-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .matcher-actions .btn { flex: 1; }
+
+    .tools-strip { padding: 10px 0 20px; }
+
+    .tools-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tools-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .tools-top h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .tools-top p { font-size: 0.86rem; color: var(--ink-muted); }
+
+    .tools-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .tool-group {
+      background: var(--tool-group-grad);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tool-group:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
+    .tool-group-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+
+    .group-photo-single {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: block;
+      background: var(--surface-soft);
+    }
+
+    .tool-line {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.52;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tool-line strong { color: var(--ink); font-weight: 700; }
+
+    .catalog-section { padding: 14px 0 60px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .pill.active { background: linear-gradient(135deg, #0284c7, #0d9488); border-color: transparent; color: #ffffff; box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25); }
+
+    .filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .results-count strong { color: var(--ink); }
+
+    .active-match-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .active-match-banner.visible { display: inline-flex; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+
+    .card-visual {
+      height: 196px;
+      background: var(--card-vis-grad);
+      border-radius: 28px;
+      margin: 12px 12px 0 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-photo { transform: scale(1.02); }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .condition-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cond-ideal { background: var(--teal-soft); color: var(--teal); }
+    .cond-mid { background: var(--accent-soft); color: var(--accent); }
+    .cond-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .cond-good { background: var(--amber-soft); color: var(--amber); }
+
+    .category-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.07rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; line-height: 1.35; }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .swap-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+
+    .swap-label { font-size: 0.72rem; font-weight: 700; color: var(--ink-light); letter-spacing: 0.03em; margin-bottom: 3px; }
+    .swap-wants { font-size: 0.86rem; font-weight: 700; color: var(--accent); }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      margin-top: auto;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .card-actions { display: flex; gap: 8px; }
+    .card-actions .btn-primary { flex: 1; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 34px;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 { font-size: 1.14rem; font-weight: 800; margin-bottom: 6px; }
+    .empty-state p { color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+    .how-section { padding: 10px 0 64px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+    .section-head p { color: var(--ink-muted); font-size: 0.92rem; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--ink-muted); }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 0.86rem;
+      color: var(--ink-light);
+    }
+
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 38px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head h3 { font-size: 1.18rem; font-weight: 800; }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover { background: var(--border-strong); }
+
+    .target-preview {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .target-preview strong { display: block; font-size: 0.96rem; color: var(--ink); margin-bottom: 2px; }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 75;
+    }
+
+    .lightbox-backdrop.open { display: flex; }
+
+    .lightbox-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 18px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lightbox-nav.prev { left: 12px; }
+    .lightbox-nav.next { right: 12px; }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .lightbox-thumb {
+      width: 68px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+    }
+
+    .lightbox-thumb.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1120px) { .tools-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 980px) {
+      .hero-box { grid-template-columns: 1fr; padding: 26px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: 1fr; }
+      .nav-links a.hide-sm { display: none; }
+    }
+    @media (max-width: 640px) {
+      .tools-groups { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .hero-box { padding: 20px; }
+      .brand-sub { display: none; }
+      .btn { padding: 9px 14px; font-size: 0.84rem; }
+      .icon-toggle-btn { height: 34px; padding: 0 10px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <img
+            src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22128%22%20viewBox%3D%220%200%20160%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d9488%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22shine%22%20cx%3D%2230%25%22%20cy%3D%2222%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.38%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23g1%29%22/%3E%3Crect%20width%3D%22160%22%20height%3D%22128%22%20rx%3D%2264%22%20fill%3D%22url%28%23shine%29%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2226%22%20r%3D%2224%22%20fill%3D%22%23ccfbf1%22%20fill-opacity%3D%220.18%22/%3E%3Cpath%20d%3D%22M34%2046H110M92%2028L112%2046L92%2064%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M126%2082H50M68%2064L48%2082L68%20100%22%20stroke%3D%22%23ccfbf1%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E"
+            alt="Tsvale Logo"
+            class="brand-logo-photo"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">ცვალე</span>
+          <span class="brand-sub" data-i18n="brandSub">ელექტროტექნიკისა და ხელსაწყოების გაცვლა</span>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#tools-guide" class="hide-sm" data-i18n="navTools">ხელსაწყოები</a>
+          <a href="#catalog" class="hide-sm" data-i18n="navItems">ნივთები</a>
+          <a href="#how-it-works" class="hide-sm" data-i18n="navHow">როგორ მუშაობს</a>
+        </nav>
+
+        <div class="util-controls">
+          <button type="button" class="icon-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <button type="button" class="icon-toggle-btn" id="langToggleBtn" aria-label="Switch language">
+            <span id="langLabel">EN</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="openAddModalBtn" data-i18n="addItemBtn">+ ნივთის დამატება</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div class="hero-content">
+            <div class="badge-pill" data-i18n="heroBadge">⚡ ელექტროტექნიკა • 🛠️ ხელსაწყოები</div>
+            <h1 data-i18n="heroTitle">გაცვალე <span>ელექტროტექნიკა</span> და <span>ხელსაწყოები</span> ზედმეტი დანახარჯის გარეშე</h1>
+            <p data-i18n="heroDesc">
+              გაქვს ტელევიზორი, ლეპტოპი, სმარტფონი, კონსოლი, დრელი, ბარგალკა, პერფორატორი ან სხვა ხელსაწყო? გაცვალე სასურველ ტექნიკასა თუ ხელსაწყოში მარტივად და სწრაფად.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat-chip" data-i18n="statCats">🔌 <strong>9</strong> ტექნიკის კატეგორია</div>
+              <div class="stat-chip" data-i18n="statTools">🛠️ <strong>მრავალფეროვანი</strong> ხელსაწყოები</div>
+              <div class="stat-chip" data-i18n="statPhotos">📸 <strong>შესაბამისი</strong> ფოტოები ბარათებში</div>
+            </div>
+          </div>
+
+          <div class="matcher-card">
+            <div class="matcher-title" data-i18n="matcherTitle">სწრაფი გაცვლის მოძებნა</div>
+            <div class="matcher-sub" data-i18n="matcherSub">მიუთითე ნივთი, მდგომარეობა და სასურველი გაცვლა</div>
+
+            <div class="form-group">
+              <label for="myItemSelect" class="form-label" data-i18n="myItemLabel">ჩემი ნივთი მაქვს:</label>
+              <select id="myItemSelect" class="select"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="matcherConditionSelect" class="form-label" data-i18n="conditionLabel">მდგომარეობა:</label>
+              <select id="matcherConditionSelect" class="select"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="wantItemSelect" class="form-label" data-i18n="wantItemLabel">მინდა გავცვალო:</label>
+              <select id="wantItemSelect" class="select"></select>
+            </div>
+
+            <div class="matcher-actions">
+              <button type="button" class="btn btn-primary" id="applyMatchBtn" data-i18n="findMatchesBtn">შესატყვისების ნახვა</button>
+              <button type="button" class="btn btn-outline" id="resetFiltersBtn" data-i18n="resetBtn">გასუფთავება</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-strip" id="tools-guide">
+      <div class="container">
+        <div class="tools-panel">
+          <div class="tools-top">
+            <div>
+              <h2 data-i18n="toolsGuideTitle">ხელსაწყოების ჩამონათვალი და ფოტოები</h2>
+              <p data-i18n="toolsGuideSub">თითოეულ ბლოკში დამატებულია ცალკე ფოტო და ხელსაწყოები</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="filterToolsBtn" data-i18n="viewToolsBtn">ხელსაწყოების ნახვა →</button>
+          </div>
+
+          <div class="tools-groups">
+            <div class="tool-group">
+              <div class="tool-group-title" data-i18n="group1Title">🔩 ბურღვა და ხრახნი</div>
+              <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80" alt="Drill" class="group-photo-single" loading="lazy" />
+              <div class="tool-line" data-i18n="group1Line1"><strong>1-ლი ხაზი:</strong> დრელი, შურუპავიორტი, პერფორატორი, იმპაქტ-დრაივერი, ქანჩის გასაღები.</div>
+              <div class="tool-line" data-i18n="group1Line2"><strong>2-ე ხაზი:</strong> ბურღების კომპლექტი, ბიტების კომპლექტი, აკუმულატორი, დამტენი, პატრონა.</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-group-title" data-i18n="group2Title">⚙️ ჭრა და ხეხვა</div>
+              <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=600&q=80" alt="Grinder" class="group-photo-single" loading="lazy" />
+              <div class="tool-line" data-i18n="group2Line1"><strong>1-ლი ხაზი:</strong> ბარგალკა, ლობზიკი, ცირკულარული ხერხი, ტორსული ხერხი, საბელიანი ხერხი.</div>
+              <div class="tool-line" data-i18n="group2Line2"><strong>2-ე ხაზი:</strong> ორბიტალური სახეხი, ლენტური სახეხი, რენოვატორი, ფრეზერი, ჭრის/ხეხვის დისკები.</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-group-title" data-i18n="group3Title">📐 გაზომვა და დონე</div>
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Measurement" class="group-photo-single" loading="lazy" />
+              <div class="tool-line" data-i18n="group3Line1"><strong>1-ლი ხაზი:</strong> ლაზერული ნიველირი, ლაზერული მანძილმზომი, თარაზო, რულეტკა, შტანგენფარგალი.</div>
+              <div class="tool-line" data-i18n="group3Line2"><strong>2-ე ხაზი:</strong> კაბელის/ლითონის დეტექტორი, გოჭი, გონიო, სამფეხი შტატივი, ლაზერული სათვალე.</div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-group-title" data-i18n="group4Title">🧰 სახელოსნო და შედუღება</div>
+              <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80" alt="Workshop" class="group-photo-single" loading="lazy" />
+              <div class="tool-line" data-i18n="group4Line1"><strong>1-ლი ხაზი:</strong> სვარკის აპარატი, კომპრესორი, თერმული ფენი, სარჩილავი, მარწუხი, ჩაქუჩი.</div>
+              <div class="tool-line" data-i18n="group4Line2"><strong>2-ე ხაზი:</strong> ქეისი, ორგანაიზერი, ხელის ხერხი, ქლიბი, სატეხი, ბრტყელტუჩა, სახრახნისი.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Categories"></div>
+
+          <div class="filter-controls">
+            <select id="conditionSelect" class="select" aria-label="Condition filter" style="width: auto;"></select>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-count" id="resultsCount">ნაჩვენებია <strong>0</strong> ნივთი</div>
+          <div class="active-match-banner" id="matchBanner">
+            <span data-i18n="matchBannerText">✓ აქტიურია გაცვლის ფილტრი</span>
+            <button type="button" id="clearMatchInlineBtn" data-i18n="turnOffBtn" style="background:none;border:none;color:inherit;font-weight:800;cursor:pointer;text-decoration:underline;">გათიშვა</button>
+          </div>
+        </div>
+
+        <div class="grid" id="itemsGrid"></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="howTitle">როგორ მუშაობს „ცვალე“?</h2>
+          <p data-i18n="howSub">სამი მარტივი ნაბიჯი ელექტროტექნიკისა და ხელსაწყოების გასაცვლელად</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1Title">მოძებნე ან დაამატე ნივთი</h3>
+            <p data-i18n="step1Desc">გაფილტრე ელექტროტექნიკა და ხელსაწყოები კატეგორიისა და მდგომარეობის მიხედვით, ან დაამატე შენი ნივთი სიაში.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2Title">შესთავაზე კონკრეტული გაცვლა</h3>
+            <p data-i18n="step2Desc">დააჭირე „გაცვლის შეთავაზებას“, მიუთითე შენი მოწყობილობის ან ხელსაწყოს მოდელი, მდგომარეობა და საკონტაქტო ინფორმაცია.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3Title">შეამოწმეთ და გაცვალეთ</h3>
+            <p data-i18n="step3Desc">შეთანხმდით შეხვედრის ადგილზე, შეამოწმეთ ნივთები და გაცვალეთ ადგილზევე.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div data-i18n="footerLeft"><strong>ცვალე</strong> — ელექტროტექნიკისა და ხელსაწყოების გაცვლა</div>
+      <div data-i18n="footerRight">მარტივი, სუფთა და ორმხრივად სასარგებლო გაცვლა</div>
+    </div>
+  </footer>
+
+  <!-- Swap Proposal Modal -->
+  <div class="modal-backdrop" id="swapModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
+      <div class="modal-head">
+        <h3 id="swapModalTitle" data-i18n="swapModalTitle">გაცვლის შეთავაზება</h3>
+        <button type="button" class="close-btn" id="closeSwapModal" aria-label="Close">✕</button>
+      </div>
+      <div class="target-preview" id="swapTargetInfo"></div>
+      <form id="swapProposalForm">
+        <div class="form-group">
+          <label for="offeredDeviceInput" class="form-label" data-i18n="offeredDeviceLabel">რას სთავაზობ სანაცვლოდ? (მოდელი და მდგომარეობა)</label>
+          <input type="text" id="offeredDeviceInput" class="input" data-i18n-placeholder="offeredDevicePh" placeholder='მაგ.: Bosch დრელი, MacBook Air M1 ან 43" Smart TV' required />
+        </div>
+        <div class="form-group">
+          <label for="offeredCategorySelect" class="form-label" data-i18n="offeredCategoryLabel">შენი ნივთის კატეგორია</label>
+          <select id="offeredCategorySelect" class="select"></select>
+        </div>
+        <div class="form-group">
+          <label for="offeredConditionSelect" class="form-label" data-i18n="offeredConditionLabel">შენი ნივთის მდგომარეობა</label>
+          <select id="offeredConditionSelect" class="select"></select>
+        </div>
+        <div class="form-group">
+          <label for="contactInput" class="form-label" data-i18n="contactLabel">საკონტაქტო (ტელეფონი ან მესენჯერი/ელფოსტა)</label>
+          <input type="text" id="contactInput" class="input" data-i18n-placeholder="contactPh" placeholder="მაგ.: 599 12 34 56" required />
+        </div>
+        <div class="form-group">
+          <label for="swapNoteInput" class="form-label" data-i18n="noteLabel">დამატებითი კომენტარი (არასავალდებულო)</label>
+          <textarea id="swapNoteInput" class="textarea" rows="2" data-i18n-placeholder="notePh" placeholder="მაგ.: მოჰყვება ყუთი/ქეისი და დამტენი, შეხვედრა შესაძლებელია დღეს..."></textarea>
+        </div>
+        <div class="matcher-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="sendOfferBtn">შეთავაზების გაგზავნა</button>
+          <button type="button" class="btn btn-outline" id="cancelSwapBtn" data-i18n="cancelBtn">გაუქმება</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Item Modal -->
+  <div class="modal-backdrop" id="addModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-head">
+        <h3 id="addModalTitle" data-i18n="addModalTitle">ახალი ნივთის დამატება</h3>
+        <button type="button" class="close-btn" id="closeAddModal" aria-label="Close">✕</button>
+      </div>
+      <form id="addItemForm">
+        <div class="form-group">
+          <label for="newTitleInput" class="form-label" data-i18n="newTitleLabel">ნივთის დასახელება / მოდელი</label>
+          <input type="text" id="newTitleInput" class="input" data-i18n-placeholder="newTitlePh" placeholder="მაგ.: Makita დრელი, Bosch ბარგალკა ან Samsung Smart TV" required />
+        </div>
+        <div class="form-group">
+          <label for="newCategorySelect" class="form-label" data-i18n="newCategoryLabel">კატეგორია</label>
+          <select id="newCategorySelect" class="select"></select>
+        </div>
+        <div class="form-group">
+          <label for="newConditionSelect" class="form-label" data-i18n="newConditionLabel">მდგომარეობა</label>
+          <select id="newConditionSelect" class="select"></select>
+        </div>
+        <div class="form-group">
+          <label for="newWantsInput" class="form-label" data-i18n="newWantsLabel">რაში გინდა გაცვლა?</label>
+          <input type="text" id="newWantsInput" class="input" data-i18n-placeholder="newWantsPh" placeholder="მაგ.: ლეპტოპში, PS5-ში ან სხვა ხელსაწყოში" required />
+        </div>
+        <div class="form-group">
+          <label for="newCityInput" class="form-label" data-i18n="newCityLabel">ქალაქი</label>
+          <input type="text" id="newCityInput" class="input" value="ფოთი" required />
+        </div>
+        <div class="form-group">
+          <label for="newPhotoInput" class="form-label" data-i18n="newPhotoLabel">ნივთის ფოტოები (შეგიძლიათ აირჩიოთ რამდენიმე)</label>
+          <input type="file" id="newPhotoInput" class="input" accept="image/*" multiple />
+        </div>
+        <div class="form-group">
+          <label for="newDescInput" class="form-label" data-i18n="newDescLabel">მოკლე აღწერა</label>
+          <textarea id="newDescInput" class="textarea" rows="2" data-i18n-placeholder="newDescPh" placeholder="მოკლედ აღწერე მონაცემები, კომპლექტაცია ან მდგომარეობა" required></textarea>
+        </div>
+        <div class="matcher-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="addToListBtn">დამატება სიაში</button>
+          <button type="button" class="btn btn-outline" id="cancelAddBtn" data-i18n="cancelBtn">გაუქმება</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <div class="modal-head" style="margin-bottom:4px;">
+        <h3 id="lightboxTitle">ფოტოები</h3>
+        <button type="button" class="close-btn" id="closeLightboxBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="prevPhotoBtn" aria-label="Previous photo">‹</button>
+        <img id="lightboxMainImg" src="" alt="" class="lightbox-img" />
+        <button type="button" class="lightbox-nav next" id="nextPhotoBtn" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TRANSLATIONS = {
+      ka: {
+        pageTitle: "ცვალე — ელექტროტექნიკისა და ხელსაწყოების გაცვლა",
+        brandName: "ცვალე",
+        brandSub: "ელექტროტექნიკისა და ხელსაწყოების გაცვლა",
+        navTools: "ხელსაწყოები",
+        navItems: "ნივთები",
+        navHow: "როგორ მუშაობს",
+        addItemBtn: "+ ნივთის დამატება",
+        heroBadge: "⚡ ელექტროტექნიკა • 🛠️ ხელსაწყოები",
+        heroTitle: "გაცვალე <span>ელექტროტექნიკა</span> და <span>ხელსაწყოები</span> ზედმეტი დანახარჯის გარეშე",
+        heroDesc: "გაქვს ტელევიზორი, ლეპტოპი, სმარტფონი, კონსოლი, დრელი, ბარგალკა, პერფორატორი ან სხვა ხელსაწყო? გაცვალე სასურველ ტექნიკასა თუ ხელსაწყოში მარტივად და სწრაფად.",
+        statCats: "🔌 <strong>9</strong> ტექნიკის კატეგორია",
+        statTools: "🛠️ <strong>მრავალფეროვანი</strong> ხელსაწყოები",
+        statPhotos: "📸 <strong>შესაბამისი</strong> ფოტოები ბარათებში",
+        matcherTitle: "სწრაფი გაცვლის მოძებნა",
+        matcherSub: "მიუთითე ნივთი, მდგომარეობა და სასურველი გაცვლა",
+        myItemLabel: "ჩემი ნივთი მაქვს:",
+        conditionLabel: "მდგომარეობა:",
+        wantItemLabel: "მინდა გავცვალო:",
+        findMatchesBtn: "შესატყვისების ნახვა",
+        resetBtn: "გასუფთავება",
+        toolsGuideTitle: "ხელსაწყოების ჩამონათვალი და ფოტოები",
+        toolsGuideSub: "თითოეულ ბლოკში დამატებულია ცალკე ფოტო და ხელსაწყოები",
+        viewToolsBtn: "ხელსაწყოების ნახვა →",
+        group1Title: "🔩 ბურღვა და ხრახნი",
+        group1Line1: "<strong>1-ლი ხაზი:</strong> დრელი, შურუპავიორტი, პერფორატორი, იმპაქტ-დრაივერი, ქანჩის გასაღები.",
+        group1Line2: "<strong>2-ე ხაზი:</strong> ბურღების კომპლექტი, ბიტების კომპლექტი, აკუმულატორი, დამტენი, პატრონა.",
+        group2Title: "⚙️ ჭრა და ხეხვა",
+        group2Line1: "<strong>1-ლი ხაზი:</strong> ბარგალკა, ლობზიკი, ცირკულარული ხერხი, ტორსული ხერხი, საბელიანი ხერხი.",
+        group2Line2: "<strong>2-ე ხაზი:</strong> ორბიტალური სახეხი, ლენტური სახეხი, რენოვატორი, ფრეზერი, ჭრის/ხეხვის დისკები.",
+        group3Title: "📐 გაზომვა და დონე",
+        group3Line1: "<strong>1-ლი ხაზი:</strong> ლაზერული ნიველირი, ლაზერული მანძილმზომი, თარაზო, რულეტკა, შტანგენფარგალი.",
+        group3Line2: "<strong>2-ე ხაზი:</strong> კაბელის/ლითონის დეტექტორი, გოჭი, გონიო, სამფეხი შტატივი, ლაზერული სათვალე.",
+        group4Title: "🧰 სახელოსნო და შედუღება",
+        group4Line1: "<strong>1-ლი ხაზი:</strong> სვარკის აპარატი, კომპრესორი, თერმული ფენი, სარჩილავი, მარწუხი, ჩაქუჩი.",
+        group4Line2: "<strong>2-ე ხაზი:</strong> ქეისი, ორგანაიზერი, ხელის ხერხი, ქლიბი, სატეხი, ბრტყელტუჩა, სახრახნისი.",
+        shownCountPrefix: "ნაჩვენებია",
+        shownCountSuffix: "ნივთი",
+        matchBannerText: "✓ აქტიურია გაცვლის ფილტრი",
+        turnOffBtn: "გათიშვა",
+        emptyTitle: "შესაბამისი ნივთი ვერ მოიძებნა",
+        emptyDesc: "სცადე ფილტრების გასუფთავება, სხვა კატეგორიის არჩევა ან თავად დაამატე შენი ნივთი.",
+        swapLabel: "იცვლება:",
+        offerSwapBtn: "გაცვლის შეთავაზება",
+        howTitle: "როგორ მუშაობს „ცვალე“?",
+        howSub: "სამი მარტივი ნაბიჯი ელექტროტექნიკისა და ხელსაწყოების გასაცვლელად",
+        step1Title: "მოძებნე ან დაამატე ნივთი",
+        step1Desc: "გაფილტრე ელექტროტექნიკა და ხელსაწყოები კატეგორიისა და მდგომარეობის მიხედვით, ან დაამატე შენი ნივთი სიაში.",
+        step2Title: "შესთავაზე კონკრეტული გაცვლა",
+        step2Desc: "დააჭირე „გაცვლის შეთავაზებას“, მიუთითე შენი მოწყობილობის ან ხელსაწყოს მოდელი, მდგომარეობა და საკონტაქტო ინფორმაცია.",
+        step3Title: "შეამოწმეთ და გაცვალეთ",
+        step3Desc: "შეთანხმდით შეხვედრის ადგილზე, შეამოწმეთ ნივთები და გაცვალეთ ადგილზევე.",
+        footerLeft: "<strong>ცვალე</strong> — ელექტროტექნიკისა და ხელსაწყოების გაცვლა",
+        footerRight: "მარტივი, სუფთა და ორმხრივად სასარგებლო გაცვლა",
+        swapModalTitle: "გაცვლის შეთავაზება",
+        offeredDeviceLabel: "რას სთავაზობ სანაცვლოდ? (მოდელი და მდგომარეობა)",
+        offeredDevicePh: 'მაგ.: Bosch დრელი, MacBook Air M1 ან 43" Smart TV',
+        offeredCategoryLabel: "შენი ნივთის კატეგორია",
+        offeredConditionLabel: "შენი ნივთის მდგომარეობა",
+        contactLabel: "საკონტაქტო (ტელეფონი ან მესენჯერი/ელფოსტა)",
+        contactPh: "მაგ.: 599 12 34 56",
+        noteLabel: "დამატებითი კომენტარი (არასავალდებულო)",
+        notePh: "მაგ.: მოჰყვება ყუთი/ქეისი და დამტენი, შეხვედრა შესაძლებელია დღეს...",
+        sendOfferBtn: "შეთავაზების გაგზავნა",
+        cancelBtn: "გაუქმება",
+        addModalTitle: "ახალი ნივთის დამატება",
+        newTitleLabel: "ნივთის დასახელება / მოდელი",
+        newTitlePh: "მაგ.: Makita დრელი, Bosch ბარგალკა ან Samsung Smart TV",
+        newCategoryLabel: "კატეგორია",
+        newConditionLabel: "მდგომარეობა",
+        newWantsLabel: "რაში გინდა გაცვლა?",
+        newWantsPh: "მაგ.: ლეპტოპში, PS5-ში ან სხვა ხელსაწყოში",
+        newCityLabel: "ქალაქი",
+        newPhotoLabel: "ნივთის ფოტოები (შეგიძლიათ აირჩიოთ რამდენიმე)",
+        newDescLabel: "მოკლე აღწერა",
+        newDescPh: "მოკლედ აღწერე მონაცემები, კომპლექტაცია ან მდგომარეობა",
+        addToListBtn: "დამატება სიაში",
+        toastFilteredTools: "გაიფილტრა ხელსაწყოები",
+        toastFilteredMatches: "შესაბამისი ნივთები გაიფილტრა",
+        toastReset: "ფილტრები გასუფთავდა",
+        toastOfferSent: (t) => `გაცვლის შეთავაზება გაიგზავნა: „${t}“`,
+        toastItemAdded: "ახალი ნივთი დაემატა სიაში",
+        modalConditionLabel: "მდგომარეობა",
+        modalWantsLabel: "სასურველი გაცვლა",
+        photosSuffix: "ფოტო",
+        themeDarkText: "Dark",
+        themeLightText: "Light",
+        langSwitchText: "EN",
+        defaultOwner: "შენ",
+        defaultCity: "ფოთი"
+      },
+      en: {
+        pageTitle: "Tsvale — Electronics & Power Tools Swap",
+        brandName: "Tsvale",
+        brandSub: "Electronics & Power Tools Swap",
+        navTools: "Tools",
+        navItems: "Listings",
+        navHow: "How It Works",
+        addItemBtn: "+ Add Item",
+        heroBadge: "⚡ Electronics • 🛠️ Power Tools",
+        heroTitle: "Swap <span>Electronics</span> & <span>Tools</span> Without Extra Spend",
+        heroDesc: "Got a TV, laptop, smartphone, console, drill, angle grinder, rotary hammer, or another tool? Swap it for the gear or tool you want quickly and easily.",
+        statCats: "🔌 <strong>9</strong> Tech Categories",
+        statTools: "🛠️ <strong>Wide</strong> Tool Selection",
+        statPhotos: "📸 <strong>Matching</strong> Photos Per Card",
+        matcherTitle: "Quick Swap Finder",
+        matcherSub: "Pick what you have, condition, and what you want",
+        myItemLabel: "I have:",
+        conditionLabel: "Condition:",
+        wantItemLabel: "I want to swap for:",
+        findMatchesBtn: "Find Matches",
+        resetBtn: "Reset",
+        toolsGuideTitle: "Tools Guide & Photos",
+        toolsGuideSub: "Each group includes a single photo and tool lists",
+        viewToolsBtn: "View Tools →",
+        group1Title: "🔩 Drilling & Fastening",
+        group1Line1: "<strong>Line 1:</strong> Drill, cordless driver, rotary hammer, impact driver, impact wrench.",
+        group1Line2: "<strong>Line 2:</strong> Drill bit set, driver bit set, battery pack, charger, chuck.",
+        group2Title: "⚙️ Cutting & Sanding",
+        group2Line1: "<strong>Line 1:</strong> Angle grinder, jigsaw, circular saw, miter saw, reciprocating saw.",
+        group2Line2: "<strong>Line 2:</strong> Orbital sander, belt sander, multi-tool, router, cutting/sanding discs.",
+        group3Title: "📐 Measuring & Leveling",
+        group3Line1: "<strong>Line 1:</strong> Laser level, laser rangefinder, spirit level, tape measure, caliper.",
+        group3Line2: "<strong>Line 2:</strong> Cable/metal detector, plumb bob, protractor, tripod, laser glasses.",
+        group4Title: "🧰 Workshop & Welding",
+        group4Line1: "<strong>Line 1:</strong> Welder, air compressor, heat gun, soldering iron, clamp, hammer.",
+        group4Line2: "<strong>Line 2:</strong> Case, organizer, hand saw, file, chisel, pliers, screwdriver.",
+        shownCountPrefix: "Showing",
+        shownCountSuffix: "items",
+        matchBannerText: "✓ Swap filter active",
+        turnOffBtn: "Clear",
+        emptyTitle: "No matching items found",
+        emptyDesc: "Try clearing filters, picking another category, or listing your own item.",
+        swapLabel: "Wants:",
+        offerSwapBtn: "Propose Swap",
+        howTitle: "How Does Tsvale Work?",
+        howSub: "Three simple steps to swap electronics and tools",
+        step1Title: "Browse or Add an Item",
+        step1Desc: "Filter electronics and tools by category and condition, or list your own item in the catalog.",
+        step2Title: "Propose a Specific Swap",
+        step2Desc: "Click “Propose Swap”, enter your item's model, condition, and contact details.",
+        step3Title: "Inspect & Swap In Person",
+        step3Desc: "Agree on a meeting spot, check the items together, and complete the swap.",
+        footerLeft: "<strong>Tsvale</strong> — Electronics & Power Tools Swap",
+        footerRight: "Simple, clean, and mutually useful swapping",
+        swapModalTitle: "Propose Swap",
+        offeredDeviceLabel: "What are you offering? (Model & condition)",
+        offeredDevicePh: 'e.g. Bosch drill, MacBook Air M1, or 43" Smart TV',
+        offeredCategoryLabel: "Your item category",
+        offeredConditionLabel: "Your item condition",
+        contactLabel: "Contact (Phone, Messenger, or Email)",
+        contactPh: "e.g. +995 599 12 34 56",
+        noteLabel: "Additional note (optional)",
+        notePh: "e.g. Includes case/box and charger, can meet today...",
+        sendOfferBtn: "Send Proposal",
+        cancelBtn: "Cancel",
+        addModalTitle: "Add New Item",
+        newTitleLabel: "Item name / model",
+        newTitlePh: "e.g. Makita drill, Bosch grinder, or Samsung Smart TV",
+        newCategoryLabel: "Category",
+        newConditionLabel: "Condition",
+        newWantsLabel: "What do you want in return?",
+        newWantsPh: "e.g. Laptop, PS5, or another tool",
+        newCityLabel: "City",
+        newPhotoLabel: "Item photos (you can choose multiple)",
+        newDescLabel: "Short description",
+        newDescPh: "Briefly describe specs, accessories, or condition",
+        addToListBtn: "Add to List",
+        toastFilteredTools: "Filtered by Tools",
+        toastFilteredMatches: "Filtered matching items",
+        toastReset: "Filters cleared",
+        toastOfferSent: (t) => `Swap proposal sent for “${t}”`,
+        toastItemAdded: "New item added to list",
+        modalConditionLabel: "Condition",
+        modalWantsLabel: "Wants",
+        photosSuffix: "photos",
+        themeDarkText: "Dark",
+        themeLightText: "Light",
+        langSwitchText: "ქარ",
+        defaultOwner: "You",
+        defaultCity: "Poti"
+      }
+    };
+
+    const CATEGORY_MAP = [
+      { key: "ყველა", ka: "ყველა", en: "All" },
+      { key: "ტელევიზორები", ka: "ტელევიზორები", en: "TVs" },
+      { key: "ლეპტოპები", ka: "ლეპტოპები", en: "Laptops" },
+      { key: "სმარტფონები", ka: "სმარტფონები", en: "Smartphones" },
+      { key: "პლანშეტები", ka: "პლანშეტები", en: "Tablets" },
+      { key: "კონსოლები", ka: "კონსოლები", en: "Consoles" },
+      { key: "მონიტორები", ka: "მონიტორები", en: "Monitors" },
+      { key: "სმარტსაათები", ka: "სმარტსაათები", en: "Smartwatches" },
+      { key: "კამერები", ka: "კამერები", en: "Cameras" },
+      { key: "აუდიო", ka: "აუდიო", en: "Audio" },
+      { key: "ხელსაწყოები", ka: "ხელსაწყოები", en: "Tools" }
+    ];
+
+    const CONDITION_MAP = [
+      { key: "იდეალური", ka: "იდეალური", en: "Mint / Ideal" },
+      { key: "კარგი", ka: "კარგი", en: "Good" },
+      { key: "საშუალო", ka: "საშუალო", en: "Fair" },
+      { key: "მცირე ნაკლით", ka: "მცირე ნაკლით", en: "Minor Flaw" }
+    ];
+
+    const MY_ITEM_OPTIONS = [
+      { value: "", ka: "— აირჩიე შენი ნივთი —", en: "— Select your item —" },
+      { value: "ტელევიზორი", ka: "ტელევიზორი", en: "TV" },
+      { value: "ლეპტოპი", ka: "ლეპტოპი", en: "Laptop" },
+      { value: "სმარტფონი", ka: "სმარტფონი", en: "Smartphone" },
+      { value: "პლანშეტი", ka: "პლანშეტი", en: "Tablet" },
+      { value: "კონსოლი", ka: "სათამაშო კონსოლი", en: "Game Console" },
+      { value: "მონიტორი", ka: "მონიტორი", en: "Monitor" },
+      { value: "სმარტსაათი", ka: "სმარტსაათი", en: "Smartwatch" },
+      { value: "კამერა", ka: "ფოტო/ვიდეო კამერა", en: "Camera" },
+      { value: "აუდიო", ka: "ყურსასმენი / დინამიკი", en: "Headphones / Speaker" },
+      { value: "დრელი", ka: "დრელი", en: "Drill" },
+      { value: "შურუპავიორტი", ka: "შურუპავიორტი", en: "Cordless Driver" },
+      { value: "პერფორატორი", ka: "პერფორატორი", en: "Rotary Hammer" },
+      { value: "იმპაქტ-დრაივერი", ka: "იმპაქტ-დრაივერი", en: "Impact Driver" },
+      { value: "ბარგალკა", ka: "ბარგალკა (კუთხსახეხი)", en: "Angle Grinder" },
+      { value: "ლობზიკი", ka: "ლობზიკი", en: "Jigsaw" },
+      { value: "ცირკულარული ხერხი", ka: "ცირკულარული ხერხი", en: "Circular Saw" },
+      { value: "ტორსული ხერხი", ka: "ტორსული ხერხი", en: "Miter Saw" },
+      { value: "სახეხი", ka: "სახეხი (ორბიტალური / ლენტური)", en: "Sander (Orbital / Belt)" },
+      { value: "რენოვატორი", ka: "რენოვატორი", en: "Multi-Tool" },
+      { value: "ფრეზერი", ka: "ფრეზერი", en: "Router" },
+      { value: "ლაზერული ნიველირი", ka: "ლაზერული ნიველირი", en: "Laser Level" },
+      { value: "მანძილმზომი", ka: "ლაზერული მანძილმზომი", en: "Laser Rangefinder" },
+      { value: "თარაზო", ka: "თარაზო / რულეტკა", en: "Spirit Level / Tape" },
+      { value: "სვარკის აპარატი", ka: "სვარკის აპარატი", en: "Welder" },
+      { value: "კომპრესორი", ka: "კომპრესორი", en: "Air Compressor" },
+      { value: "თერმული ფენი", ka: "თერმული ფენი / სარჩილავი", en: "Heat Gun / Soldering" },
+      { value: "ხელის ხელსაწყო", ka: "ხელის ხელსაწყო (ქანჩი, მარწუხი, ჩაქუჩი...)", en: "Hand Tool (Wrench, Clamp, Hammer...)" }
+    ];
+
+    const WANT_CATEGORY_OPTIONS = [
+      { value: "", ka: "ნებისმიერ შესაბამის ნივთში", en: "Any matching item" },
+      { value: "ლეპტოპები", ka: "ლეპტოპში", en: "Laptop" },
+      { value: "ტელევიზორები", ka: "ტელევიზორში", en: "TV" },
+      { value: "სმარტფონები", ka: "სმარტფონში", en: "Smartphone" },
+      { value: "პლანშეტები", ka: "პლანშეტში", en: "Tablet" },
+      { value: "კონსოლები", ka: "კონსოლში", en: "Console" },
+      { value: "მონიტორები", ka: "მონიტორში", en: "Monitor" },
+      { value: "სმარტსაათები", ka: "სმარტსაათში", en: "Smartwatch" },
+      { value: "კამერები", ka: "კამერაში", en: "Camera" },
+      { value: "აუდიო", ka: "აუდიოში", en: "Audio" },
+      { value: "ხელსაწყოები", ka: "ნებისმიერ ხელსაწყოში", en: "Any Tool" }
+    ];
+
+    const PHOTO_BANK = {
+      tv: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
+      drill: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
+      grinder: "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
+      laptop: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+      console: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80",
+      monitor: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+      phone: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      camera: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+      audio: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      watch: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+      measure: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+      boschLaser: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22%23f1f5f9%22/%3E%3Cg%20transform%3D%22translate%28215%2C65%29%22%3E%3Cpath%20d%3D%22M95%2015%20L270%2015%20L325%2075%20L325%20315%20L265%20370%20L65%20370%20L20%20315%20L20%20105%20Z%22%20fill%3D%22%231e293b%22/%3E%3Cpath%20d%3D%22M115%20115%20L295%20115%20L295%20245%20L115%20285%20Z%22%20fill%3D%22%230369a1%22/%3E%3Crect%20x%3D%22145%22%20y%3D%2242%22%20width%3D%2295%22%20height%3D%2232%22%20rx%3D%2210%22%20fill%3D%22%23dc2626%22/%3E%3Ctext%20x%3D%22148%22%20y%3D%22168%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22800%22%3EBOSCH%3C/text%3E%3Ctext%20x%3D%22148%22%20y%3D%22198%22%20fill%3D%22%23e0f2fe%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%3EProfessional%20GLL%202-15%20G%3C/text%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22244%22%20r%3D%2211%22%20fill%3D%22%2322c55e%22/%3E%3Ctext%20x%3D%22182%22%20y%3D%22246%22%20fill%3D%22%23bbf7d0%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22800%22%3EGREENLASER%3C/text%3E%3C/g%3E%3C/svg%3E",
+      workshop: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
+      tablet: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80"
+    };
+
+    const initialItems = [
+      {
+        id: 1,
+        title: { ka: 'LG 50" 4K UHD Smart TV', en: 'LG 50" 4K UHD Smart TV' },
+        photos: [PHOTO_BANK.tv, PHOTO_BANK.monitor],
+        category: "ტელევიზორები",
+        condition: "იდეალური",
+        wants: { ka: 'ლეპტოპში, 27" მონიტორში ან ხელსაწყოებში', en: 'Laptop, 27" monitor, or power tools' },
+        wantCategories: ["ლეპტოპები", "მონიტორები", "ხელსაწყოები"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "ლუკა", en: "Luka" },
+        desc: { ka: "მუშაობს გამართულად, სუფთა 4K გამოსახულებით, მოჰყვება პულტი და სადგამი.", en: "Works smoothly with crisp 4K picture; includes remote and stand." }
+      },
+      {
+        id: 2,
+        title: { ka: "Bosch GSB 18V უსადენო დრელ-შურუპავიორტი", en: "Bosch GSB 18V Cordless Combi Drill" },
+        photos: [PHOTO_BANK.drill, PHOTO_BANK.workshop],
+        category: "ხელსაწყოები",
+        condition: "კარგი",
+        wants: { ka: "სმარტფონში, პლანშეტში ან აუდიოტექნიკაში", en: "Smartphone, tablet, or audio gear" },
+        wantCategories: ["სმარტფონები", "პლანშეტები", "აუდიო"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "ზურა", en: "Zura" },
+        desc: { ka: "მოჰყვება ორი 18V ბატარეა, სწრაფი დამტენი და ქეისი.", en: "Comes with two 18V batteries, fast charger, and carrying case." }
+      },
+      {
+        id: 3,
+        title: { ka: "Makita GA5030R კუთხსახეხი (ბარგალკა, 125mm)", en: "Makita GA5030R Angle Grinder (125mm)" },
+        photos: [PHOTO_BANK.grinder, PHOTO_BANK.workshop],
+        category: "ხელსაწყოები",
+        condition: "საშუალო",
+        wants: { ka: "მონიტორში, ლაზერულ ნიველირში ან სხვა ხელსაწყოში", en: "Monitor, laser level, or another tool" },
+        wantCategories: ["მონიტორები", "ხელსაწყოები"],
+        city: { ka: "ბათუმი", en: "Batumi" },
+        owner: { ka: "გიორგი", en: "Giorgi" },
+        desc: { ka: "გამართული 720W ძრავით, მოჰყვება დამცავი სახურავი, სახელური და დისკები.", en: "Reliable 720W motor; includes guard, side handle, and discs." }
+      },
+      {
+        id: 4,
+        title: { ka: "Lenovo IdeaPad Slim 3 (Ryzen 5, 16GB, 512GB)", en: "Lenovo IdeaPad Slim 3 (Ryzen 5, 16GB, 512GB)" },
+        photos: [PHOTO_BANK.laptop, PHOTO_BANK.monitor],
+        category: "ლეპტოპები",
+        condition: "იდეალური",
+        wants: { ka: "Smart TV-ში ან ხელსაწყოებში", en: "Smart TV or power tools" },
+        wantCategories: ["ტელევიზორები", "ხელსაწყოები"],
+        city: { ka: "თბილისი", en: "Tbilisi" },
+        owner: { ka: "ნინო", en: "Nino" },
+        desc: { ka: "სწრაფი და მსუბუქი ნოუთბუქი სწავლისა და ოფისისთვის, ბატარეა კარგად ძლებს.", en: "Fast and lightweight laptop for study and office with strong battery life." }
+      },
+      {
+        id: 5,
+        title: { ka: "PlayStation 5 Disc Edition + 2 ჯოისტიკით", en: "PlayStation 5 Disc Edition + 2 Controllers" },
+        photos: [PHOTO_BANK.console, PHOTO_BANK.tv],
+        category: "კონსოლები",
+        condition: "კარგი",
+        wants: { ka: "სმარტფონში, ლეპტოპში ან დიდ მონიტორში", en: "Smartphone, laptop, or large monitor" },
+        wantCategories: ["სმარტფონები", "ლეპტოპები", "მონიტორები"],
+        city: { ka: "ბათუმი", en: "Batumi" },
+        owner: { ka: "გიორგი", en: "Giorgi" },
+        desc: { ka: "მოყვება ორი DualSense კონტროლერი და ყველა საჭირო კაბელი.", en: "Includes two DualSense controllers and all cables." }
+      },
+      {
+        id: 6,
+        title: { ka: 'Dell 27" IPS 144Hz Gaming მონიტორი', en: 'Dell 27" IPS 144Hz Gaming Monitor' },
+        photos: [PHOTO_BANK.monitor, PHOTO_BANK.laptop],
+        category: "მონიტორები",
+        condition: "იდეალური",
+        wants: { ka: "კონსოლში, ტელევიზორში ან ხელსაწყოებში", en: "Console, TV, or power tools" },
+        wantCategories: ["კონსოლები", "ტელევიზორები", "ხელსაწყოები"],
+        city: { ka: "ქუთაისი", en: "Kutaisi" },
+        owner: { ka: "დავითი", en: "Davit" },
+        desc: { ka: "მკვდარი პიქსელების გარეშე, რეგულირებადი სადგამით, HDMI და DisplayPort.", en: "No dead pixels, adjustable stand, HDMI and DisplayPort." }
+      },
+      {
+        id: 7,
+        title: { ka: "iPhone 14 128GB Midnight", en: "iPhone 14 128GB Midnight" },
+        photos: [PHOTO_BANK.phone, PHOTO_BANK.watch],
+        category: "სმარტფონები",
+        condition: "იდეალური",
+        wants: { ka: "ლეპტოპში, კონსოლში ან ხელსაწყოებში", en: "Laptop, console, or power tools" },
+        wantCategories: ["ლეპტოპები", "კონსოლები", "ხელსაწყოები"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "მარი", en: "Mari" },
+        desc: { ka: "ელემენტის ჯანმრთელობა მაღალია, მოჰყვება კაბელი და დამცავი ქეისი.", en: "High battery health; includes cable and protective case." }
+      },
+      {
+        id: 8,
+        title: { ka: "Canon EOS 2000D + 18-55mm ობიექტივი", en: "Canon EOS 2000D + 18-55mm Lens" },
+        photos: [PHOTO_BANK.camera, PHOTO_BANK.tablet],
+        category: "კამერები",
+        condition: "კარგი",
+        wants: { ka: "პლანშეტში, სმარტფონში ან აუდიოტექნიკაში", en: "Tablet, smartphone, or audio gear" },
+        wantCategories: ["პლანშეტები", "სმარტფონები", "აუდიო"],
+        city: { ka: "ზუგდიდი", en: "Zugdidi" },
+        owner: { ka: "სანდრო", en: "Sandro" },
+        desc: { ka: "იდეალურია დამწყები ფოტოგრაფებისთვის, მოჰყვება ჩანთა, დამტენი და მეხსიერების ბარათი.", en: "Great starter DSLR; includes bag, charger, and memory card." }
+      },
+      {
+        id: 9,
+        title: { ka: "Sony WH-1000XM4 უსადენო ყურსასმენი", en: "Sony WH-1000XM4 Wireless Headphones" },
+        photos: [PHOTO_BANK.audio, PHOTO_BANK.phone],
+        category: "აუდიო",
+        condition: "იდეალური",
+        wants: { ka: "სმარტსაათში, მონიტორში ან ხელსაწყოებში", en: "Smartwatch, monitor, or power tools" },
+        wantCategories: ["სმარტსაათები", "მონიტორები", "ხელსაწყოები"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "ტასო", en: "Taso" },
+        desc: { ka: "აქტიური ხმაურის ჩახშობით, რბილი ამბუშურებით და სამგზავრო ქეისით.", en: "Active noise cancellation, soft earpads, and travel case." }
+      },
+      {
+        id: 10,
+        title: { ka: "Apple Watch SE 40mm GPS", en: "Apple Watch SE 40mm GPS" },
+        photos: [PHOTO_BANK.watch, PHOTO_BANK.phone],
+        category: "სმარტსაათები",
+        condition: "კარგი",
+        wants: { ka: "ყურსასმენში, პლანშეტში ან ხელსაწყოში", en: "Headphones, tablet, or tool" },
+        wantCategories: ["აუდიო", "პლანშეტები", "ხელსაწყოები"],
+        city: { ka: "ბათუმი", en: "Batumi" },
+        owner: { ka: "ელენე", en: "Elene" },
+        desc: { ka: "გამართული სენსორებით და სპორტული სამაჯურით, მოჰყვება მაგნიტური დამტენი.", en: "Working sensors and sport band; includes magnetic charger." }
+      },
+      {
+        id: 11,
+        title: { ka: "Bosch GLL 2-15 G ლაზერული ნიველირი", en: "Bosch GLL 2-15 G Cross Line Laser" },
+        photos: [PHOTO_BANK.boschLaser, PHOTO_BANK.measure],
+        category: "ხელსაწყოები",
+        condition: "იდეალური",
+        wants: { ka: "პერფორატორში, ლობზიკში ან სხვა ხელსაწყოში", en: "Rotary hammer, jigsaw, or another tool" },
+        wantCategories: ["ხელსაწყოები"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "ირაკლი", en: "Irakli" },
+        desc: { ka: "მწვანე სხივით, თვითგასწორების ფუნქციით და სამაგრით კედლისთვის.", en: "Green beam, self-leveling, and wall mount bracket." }
+      },
+      {
+        id: 12,
+        title: { ka: "DeWalt 16oz ლითონის ჩაქუჩი", en: "DeWalt 16oz Rip Claw Hammer" },
+        photos: [PHOTO_BANK.workshop, PHOTO_BANK.drill],
+        category: "ხელსაწყოები",
+        condition: "კარგი",
+        wants: { ka: "ბურღების კომპლექტში, თარაზოში ან ხელსაწყოში", en: "Drill bit set, level, or another tool" },
+        wantCategories: ["ხელსაწყოები"],
+        city: { ka: "ქუთაისი", en: "Kutaisi" },
+        owner: { ka: "ნიკა", en: "Nika" },
+        desc: { ka: "დაბალანსებული სახელურით და ვიბრაციის შემამცირებელი ტექნოლოგიით.", en: "Balanced grip with vibration-damping design." }
+      },
+      {
+        id: 13,
+        title: { ka: "DeWalt DCD771 უსადენო დრელი + აკუმულატორი", en: "DeWalt DCD771 Cordless Drill + Battery" },
+        photos: [PHOTO_BANK.drill, PHOTO_BANK.grinder],
+        category: "ხელსაწყოები",
+        condition: "იდეალური",
+        wants: { ka: "პერფორატორში, ცირკულარულ ხერხში ან ლეპტოპში", en: "Rotary hammer, circular saw, or laptop" },
+        wantCategories: ["ხელსაწყოები", "ლეპტოპები"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "ლევანი", en: "Levani" },
+        desc: { ka: "კომპაქტური 20V MAX დრელი, მოჰყვება დამტენი და ბურღების ნაკრები.", en: "Compact 20V MAX drill with charger and drill bit set." }
+      },
+      {
+        id: 14,
+        title: { ka: "Bosch GBH 2-26 DRE პერფორატორი (SDS-plus)", en: "Bosch GBH 2-26 DRE Rotary Hammer (SDS-plus)" },
+        photos: [PHOTO_BANK.grinder, PHOTO_BANK.measure],
+        category: "ხელსაწყოები",
+        condition: "კარგი",
+        wants: { ka: "სვარკის აპარატში, კომპრესორში ან სმარტფონში", en: "Welder, compressor, or smartphone" },
+        wantCategories: ["ხელსაწყოები", "სმარტფონები"],
+        city: { ka: "ზუგდიდი", en: "Zugdidi" },
+        owner: { ka: "თემური", en: "Temuri" },
+        desc: { ka: "800W სიმძლავრის პერფორატორი ბეტონზე და აგურზე სამუშაოდ, ქეისით.", en: "800W rotary hammer for concrete and masonry with case." }
+      },
+      {
+        id: 15,
+        title: { ka: "Makita ელექტრო ლობზიკი + საჭრელი პირები", en: "Makita Electric Jigsaw + Blades" },
+        photos: [PHOTO_BANK.workshop, PHOTO_BANK.drill],
+        category: "ხელსაწყოები",
+        condition: "კარგი",
+        wants: { ka: "ორბიტალურ სახეხში, თარაზოში ან ყურსასმენში", en: "Orbital sander, level, or headphones" },
+        wantCategories: ["ხელსაწყოები", "აუდიო"],
+        city: { ka: "ფოთი", en: "Poti" },
+        owner: { ka: "საბა", en: "Saba" },
+        desc: { ka: "ზუსტი ჭრისთვის ხესა და ლითონზე, სიჩქარის რეგულირებით.", en: "Precision cuts in wood and metal with variable speed." }
+      },
+      {
+        id: 16,
+        title: { ka: 'iPad Air 10.9" 64GB Wi-Fi', en: 'iPad Air 10.9" 64GB Wi-Fi' },
+        photos: [PHOTO_BANK.tablet, PHOTO_BANK.laptop],
+        category: "პლანშეტები",
+        condition: "იდეალური",
+        wants: { ka: "ლეპტოპში, მონიტორში ან კამერაში", en: "Laptop, monitor, or camera" },
+        wantCategories: ["ლეპტოპები", "მონიტორები", "კამერები"],
+        city: { ka: "ბათუმი", en: "Batumi" },
+        owner: { ka: "მარიამი", en: "Mariami" },
+        desc: { ka: "თხელი და სწრაფი პლანშეტი სწავლისა და ხატვისთვის, მოჰყვება ქეისი და დამტენი.", en: "Slim, fast tablet for study and sketching; includes case and charger." }
+      }
+    ];
+
+    let items = [...initialItems];
+    let currentLang = localStorage.getItem("tsvale_lang") || "ka";
+    let currentTheme = localStorage.getItem("tsvale_theme") || "light";
+    let activeCategory = "ყველა";
+    let activeCondition = "all";
+    let matchFilter = { myItem: "", wantCategory: "" };
+    let selectedTargetItem = null;
+    let lightboxPhotos = [];
+    let lightboxTitleBase = "";
+    let lightboxIndex = 0;
+
+    const categoryPillsEl = document.getElementById("categoryPills");
+    const itemsGridEl = document.getElementById("itemsGrid");
+    const resultsCountEl = document.getElementById("resultsCount");
+    const conditionSelectEl = document.getElementById("conditionSelect");
+    const matcherConditionSelectEl = document.getElementById("matcherConditionSelect");
+    const myItemSelectEl = document.getElementById("myItemSelect");
+    const wantItemSelectEl = document.getElementById("wantItemSelect");
+    const offeredCategorySelectEl = document.getElementById("offeredCategorySelect");
+    const offeredConditionSelectEl = document.getElementById("offeredConditionSelect");
+    const newCategorySelectEl = document.getElementById("newCategorySelect");
+    const newConditionSelectEl = document.getElementById("newConditionSelect");
+    const newCityInputEl = document.getElementById("newCityInput");
+    const matchBannerEl = document.getElementById("matchBanner");
+    const toastEl = document.getElementById("toast");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconEl = document.getElementById("themeIcon");
+    const themeLabelEl = document.getElementById("themeLabel");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const langLabelEl = document.getElementById("langLabel");
+
+    function t(key) {
+      return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.ka[key] ?? key;
+    }
+
+    function locField(val) {
+      if (val && typeof val === "object") {
+        return val[currentLang] || val.ka || val.en || "";
+      }
+      return String(val ?? "");
+    }
+
+    function catLabel(catKey) {
+      const found = CATEGORY_MAP.find((c) => c.key === catKey);
+      return found ? found[currentLang] : catKey;
+    }
+
+    function condLabel(condKey) {
+      const found = CONDITION_MAP.find((c) => c.key === condKey);
+      return found ? found[currentLang] : condKey;
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("tsvale_theme", currentTheme);
+      if (currentTheme === "dark") {
+        themeIconEl.textContent = "☀️";
+        themeLabelEl.textContent = t("themeLightText");
+      } else {
+        themeIconEl.textContent = "🌙";
+        themeLabelEl.textContent = t("themeDarkText");
+      }
+    }
+
+    function populateSelects() {
+      const prevMyItem = myItemSelectEl.value;
+      const prevWantItem = wantItemSelectEl.value;
+      const prevCond = activeCondition;
+      const prevOfferedCat = offeredCategorySelectEl.value || "ლეპტოპები";
+      const prevOfferedCond = offeredConditionSelectEl.value || "იდეალური";
+      const prevNewCat = newCategorySelectEl.value || "ხელსაწყოები";
+      const prevNewCond = newConditionSelectEl.value || "იდეალური";
+
+      myItemSelectEl.innerHTML = MY_ITEM_OPTIONS.map(
+        (o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o[currentLang])}</option>`
+      ).join("");
+      myItemSelectEl.value = prevMyItem;
+
+      wantItemSelectEl.innerHTML = WANT_CATEGORY_OPTIONS.map(
+        (o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o[currentLang])}</option>`
+      ).join("");
+      wantItemSelectEl.value = prevWantItem;
+
+      const allCondOption = currentLang === "ka" ? "ყველა მდგომარეობა" : "All conditions";
+      const condPrefix = currentLang === "ka" ? "მდგომარეობა: " : "Condition: ";
+
+      conditionSelectEl.innerHTML =
+        `<option value="all">${escapeHtml(condPrefix + allCondOption)}</option>` +
+        CONDITION_MAP.map((c) => `<option value="${escapeHtml(c.key)}">${escapeHtml(condPrefix + c[currentLang])}</option>`).join("");
+      conditionSelectEl.value = prevCond;
+
+      matcherConditionSelectEl.innerHTML =
+        `<option value="all">${escapeHtml(allCondOption)}</option>` +
+        CONDITION_MAP.map((c) => `<option value="${escapeHtml(c.key)}">${escapeHtml(c[currentLang])}</option>`).join("");
+      matcherConditionSelectEl.value = prevCond;
+
+      const selectableCats = CATEGORY_MAP.filter((c) => c.key !== "ყველა");
+      const catOptionsHtml = selectableCats.map(
+        (c) => `<option value="${escapeHtml(c.key)}">${escapeHtml(c[currentLang])}</option>`
+      ).join("");
+      offeredCategorySelectEl.innerHTML = catOptionsHtml;
+      offeredCategorySelectEl.value = prevOfferedCat;
+      newCategorySelectEl.innerHTML = catOptionsHtml;
+      newCategorySelectEl.value = prevNewCat;
+
+      const condOptionsHtml = CONDITION_MAP.map(
+        (c) => `<option value="${escapeHtml(c.key)}">${escapeHtml(c[currentLang])}</option>`
+      ).join("");
+      offeredConditionSelectEl.innerHTML = condOptionsHtml;
+      offeredConditionSelectEl.value = prevOfferedCond;
+      newConditionSelectEl.innerHTML = condOptionsHtml;
+      newConditionSelectEl.value = prevNewCond;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "ka";
+      document.documentElement.setAttribute("lang", currentLang);
+      localStorage.setItem("tsvale_lang", currentLang);
+      document.title = t("pageTitle");
+      langLabelEl.textContent = t("langSwitchText");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        const val = t(key);
+        if (typeof val === "string") {
+          el.innerHTML = val;
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        const val = t(key);
+        if (typeof val === "string") {
+          el.setAttribute("placeholder", val);
+        }
+      });
+
+      if (!newCityInputEl.dataset.touched) {
+        newCityInputEl.value = t("defaultCity");
+      }
+
+      applyTheme(currentTheme);
+      populateSelects();
+      renderCategoryPills();
+      renderItems();
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { toastEl.classList.remove("show"); }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getItemPhotos(item) {
+      if (Array.isArray(item.photos) && item.photos.length) return item.photos;
+      if (item.photo) return [item.photo];
+      return [PHOTO_BANK.measure];
+    }
+
+    function getItemVisualHtml(item) {
+      const photos = getItemPhotos(item);
+      const title = escapeHtml(locField(item.title));
+      const countBadge = photos.length > 1 ? `<span class="photo-count-badge">📷 ${photos.length}</span>` : "";
+      return `
+        <img src="${escapeHtml(photos[0])}" alt="${title}" class="card-photo" data-gallery-id="${item.id}" data-photo-idx="0" loading="lazy" />
+        ${countBadge}
+      `;
+    }
+
+    function renderCategoryPills() {
+      categoryPillsEl.innerHTML = CATEGORY_MAP.map((cat) => {
+        const activeClass = cat.key === activeCategory ? "pill active" : "pill";
+        return `<button type="button" class="${activeClass}" data-category="${escapeHtml(cat.key)}">${escapeHtml(cat[currentLang])}</button>`;
+      }).join("");
+    }
+
+    function matchesCriteria(item) {
+      if (activeCategory !== "ყველა" && item.category !== activeCategory) return false;
+      if (activeCondition !== "all" && item.condition !== activeCondition) return false;
+
+      if (matchFilter.myItem || matchFilter.wantCategory) {
+        const titleStr = locField(item.title).toLowerCase();
+        const wantsStr = locField(item.wants).toLowerCase();
+        const descStr = locField(item.desc).toLowerCase();
+
+        if (matchFilter.wantCategory) {
+          if (matchFilter.wantCategory === "ხელსაწყოები") {
+            if (item.category !== "ხელსაწყოები") return false;
+          } else if (item.category !== matchFilter.wantCategory) {
+            const wLower = matchFilter.wantCategory.toLowerCase();
+            const hay = `${titleStr} ${wantsStr} ${descStr}`;
+            if (!hay.includes(wLower.slice(0, 5))) return false;
+          }
+        }
+        if (matchFilter.myItem) {
+          const myLower = matchFilter.myItem.toLowerCase();
+          const hasCatMatch = Array.isArray(item.wantCategories) && item.wantCategories.some(
+            (c) => myLower.includes(c.slice(0, 5).toLowerCase()) || c.toLowerCase().includes(myLower.slice(0, 5))
+          );
+          if (!wantsStr.includes(myLower.slice(0, 5)) && !hasCatMatch) return false;
+        }
+      }
+      return true;
+    }
+
+    function renderItems() {
+      const filtered = items.filter(matchesCriteria);
+      resultsCountEl.innerHTML = `${escapeHtml(t("shownCountPrefix"))} <strong>${filtered.length}</strong> ${escapeHtml(t("shownCountSuffix"))}`;
+
+      const hasMatch = Boolean(matchFilter.myItem || matchFilter.wantCategory);
+      matchBannerEl.classList.toggle("visible", hasMatch);
+
+      if (filtered.length === 0) {
+        itemsGridEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${escapeHtml(t("emptyTitle"))}</h3>
+            <p>${escapeHtml(t("emptyDesc"))}</p>
+            <button type="button" class="btn btn-outline" id="emptyResetBtn">${escapeHtml(t("resetBtn"))}</button>
+          </div>
+        `;
+        const emptyResetBtn = document.getElementById("emptyResetBtn");
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
+        return;
+      }
+
+      itemsGridEl.innerHTML = filtered.map((item) => {
+        const condClassMap = {
+          "იდეალური": "cond-ideal",
+          "კარგი": "cond-good",
+          "საშუალო": "cond-mid",
+          "მცირე ნაკლით": "cond-bad"
+        };
+        const condClass = condClassMap[item.condition] || "cond-good";
+        const displayTitle = escapeHtml(locField(item.title));
+        const displayDesc = escapeHtml(locField(item.desc));
+        const displayWants = escapeHtml(locField(item.wants));
+        const displayCity = escapeHtml(locField(item.city));
+        const displayOwner = escapeHtml(locField(item.owner));
+        const displayCat = escapeHtml(catLabel(item.category));
+        const displayCond = escapeHtml(condLabel(item.condition));
+
+        return `
+          <article class="card">
+            <div class="card-visual">
+              <span class="category-tag">${displayCat}</span>
+              <span class="condition-tag ${condClass}">${displayCond}</span>
+              ${getItemVisualHtml(item)}
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${displayTitle}</h3>
+              <p class="card-desc">${displayDesc}</p>
+              <div class="swap-box">
+                <div class="swap-label">${escapeHtml(t("swapLabel"))}</div>
+                <div class="swap-wants">${displayWants}</div>
+              </div>
+              <div class="card-meta">
+                <span>📍 ${displayCity}</span>
+                <span>👤 ${displayOwner} • ${displayCond}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-swap-id="${item.id}">${escapeHtml(t("offerSwapBtn"))}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function resetAllFilters() {
+      activeCategory = "ყველა";
+      activeCondition = "all";
+      matchFilter = { myItem: "", wantCategory: "" };
+      conditionSelectEl.value = "all";
+      matcherConditionSelectEl.value = "all";
+      myItemSelectEl.value = "";
+      wantItemSelectEl.value = "";
+      renderCategoryPills();
+      renderItems();
+    }
+
+    const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+    const lightboxMainImg = document.getElementById("lightboxMainImg");
+    const lightboxThumbs = document.getElementById("lightboxThumbs");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+
+    function updateLightboxSlide(idx) {
+      if (!lightboxPhotos.length) return;
+      lightboxIndex = (idx + lightboxPhotos.length) % lightboxPhotos.length;
+      lightboxMainImg.src = lightboxPhotos[lightboxIndex];
+      lightboxMainImg.alt = `${lightboxTitleBase} ${lightboxIndex + 1}`;
+      lightboxTitle.textContent = `${lightboxTitleBase} (${lightboxIndex + 1}/${lightboxPhotos.length})`;
+      lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((th, i) => {
+        th.classList.toggle("active", i === lightboxIndex);
+      });
+      const showNav = lightboxPhotos.length > 1;
+      prevPhotoBtn.style.display = showNav ? "grid" : "none";
+      nextPhotoBtn.style.display = showNav ? "grid" : "none";
+    }
+
+    function openLightbox(item, startIdx = 0) {
+      lightboxPhotos = getItemPhotos(item);
+      if (!lightboxPhotos.length) return;
+      lightboxTitleBase = locField(item.title);
+      lightboxThumbs.innerHTML = lightboxPhotos.map((src, idx) =>
+        `<img src="${escapeHtml(src)}" alt="${idx + 1}" class="lightbox-thumb ${idx === startIdx ? "active" : ""}" data-idx="${idx}" />`
+      ).join("");
+      updateLightboxSlide(startIdx);
+      lightboxBackdrop.classList.add("open");
+      lightboxBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightboxBackdrop.classList.remove("open");
+      lightboxBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    prevPhotoBtn.addEventListener("click", () => updateLightboxSlide(lightboxIndex - 1));
+    nextPhotoBtn.addEventListener("click", () => updateLightboxSlide(lightboxIndex + 1));
+
+    lightboxThumbs.addEventListener("click", (e) => {
+      const th = e.target.closest("[data-idx]");
+      if (!th) return;
+      updateLightboxSlide(Number(th.dataset.idx));
+    });
+
+    document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+    lightboxBackdrop.addEventListener("click", (e) => { if (e.target === lightboxBackdrop) closeLightbox(); });
+
+    categoryPillsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderCategoryPills();
+      renderItems();
+    });
+
+    document.getElementById("filterToolsBtn").addEventListener("click", () => {
+      activeCategory = "ხელსაწყოები";
+      renderCategoryPills();
+      renderItems();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      showToast(t("toastFilteredTools"));
+    });
+
+    conditionSelectEl.addEventListener("change", (e) => {
+      activeCondition = e.target.value;
+      matcherConditionSelectEl.value = activeCondition;
+      renderItems();
+    });
+
+    matcherConditionSelectEl.addEventListener("change", (e) => {
+      activeCondition = e.target.value;
+      conditionSelectEl.value = activeCondition;
+      renderItems();
+    });
+
+    document.getElementById("applyMatchBtn").addEventListener("click", () => {
+      activeCondition = matcherConditionSelectEl.value;
+      conditionSelectEl.value = activeCondition;
+      matchFilter = { myItem: myItemSelectEl.value, wantCategory: wantItemSelectEl.value };
+      if (wantItemSelectEl.value && CATEGORY_MAP.some((c) => c.key === wantItemSelectEl.value)) {
+        activeCategory = wantItemSelectEl.value;
+        renderCategoryPills();
+      }
+      renderItems();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      showToast(t("toastFilteredMatches"));
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      resetAllFilters();
+      showToast(t("toastReset"));
+    });
+
+    document.getElementById("clearMatchInlineBtn").addEventListener("click", () => {
+      matchFilter = { myItem: "", wantCategory: "" };
+      myItemSelectEl.value = "";
+      wantItemSelectEl.value = "";
+      renderItems();
+    });
+
+    const swapModalBackdrop = document.getElementById("swapModalBackdrop");
+    const swapTargetInfo = document.getElementById("swapTargetInfo");
+    const swapProposalForm = document.getElementById("swapProposalForm");
+
+    function openSwapModal(item) {
+      selectedTargetItem = item;
+      swapTargetInfo.innerHTML = `
+        <strong>${escapeHtml(locField(item.title))}</strong>
+        <span>${escapeHtml(t("modalConditionLabel"))}: ${escapeHtml(condLabel(item.condition))} • ${escapeHtml(t("modalWantsLabel"))}: ${escapeHtml(locField(item.wants))} • ${escapeHtml(locField(item.city))}</span>
+      `;
+      swapModalBackdrop.classList.add("open");
+      swapModalBackdrop.setAttribute("aria-hidden", "false");
+      document.getElementById("offeredDeviceInput").focus();
+    }
+
+    function closeSwapModal() {
+      swapModalBackdrop.classList.remove("open");
+      swapModalBackdrop.setAttribute("aria-hidden", "true");
+      swapProposalForm.reset();
+      selectedTargetItem = null;
+    }
+
+    itemsGridEl.addEventListener("click", (e) => {
+      const photoEl = e.target.closest("[data-gallery-id]");
+      if (photoEl) {
+        const id = Number(photoEl.dataset.galleryId);
+        const idx = Number(photoEl.dataset.photoIdx || 0);
+        const found = items.find((it) => it.id === id);
+        if (found) { openLightbox(found, idx); return; }
+      }
+      const btn = e.target.closest("[data-swap-id]");
+      if (!btn) return;
+      const id = Number(btn.dataset.swapId);
+      const found = items.find((it) => it.id === id);
+      if (found) openSwapModal(found);
+    });
+
+    document.getElementById("closeSwapModal").addEventListener("click", closeSwapModal);
+    document.getElementById("cancelSwapBtn").addEventListener("click", closeSwapModal);
+    swapModalBackdrop.addEventListener("click", (e) => { if (e.target === swapModalBackdrop) closeSwapModal(); });
+
+    swapProposalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedTargetItem) return;
+      const title = locField(selectedTargetItem.title);
+      closeSwapModal();
+      showToast(t("toastOfferSent")(title));
+    });
+
+    const addModalBackdrop = document.getElementById("addModalBackdrop");
+    const addItemForm = document.getElementById("addItemForm");
+
+    function openAddModal() {
+      addModalBackdrop.classList.add("open");
+      addModalBackdrop.setAttribute("aria-hidden", "false");
+      document.getElementById("newTitleInput").focus();
+    }
+
+    function closeAddModal() {
+      addModalBackdrop.classList.remove("open");
+      addModalBackdrop.setAttribute("aria-hidden", "true");
+      addItemForm.reset();
+      newCityInputEl.dataset.touched = "";
+      newCityInputEl.value = t("defaultCity");
+    }
+
+    newCityInputEl.addEventListener("input", () => {
+      newCityInputEl.dataset.touched = "1";
+    });
+
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("closeAddModal").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+    addModalBackdrop.addEventListener("click", (e) => { if (e.target === addModalBackdrop) closeAddModal(); });
+
+    function createNewItem(photoUrls) {
+      const title = document.getElementById("newTitleInput").value.trim();
+      const category = document.getElementById("newCategorySelect").value;
+      const condition = document.getElementById("newConditionSelect").value;
+      const wants = document.getElementById("newWantsInput").value.trim();
+      const city = document.getElementById("newCityInput").value.trim() || t("defaultCity");
+      const desc = document.getElementById("newDescInput").value.trim();
+      if (!title || !wants || !desc) return;
+
+      const newItem = {
+        id: Date.now(),
+        title,
+        category,
+        condition,
+        wants,
+        wantCategories: [category],
+        city,
+        owner: t("defaultOwner"),
+        desc,
+        photos: Array.isArray(photoUrls) ? photoUrls : (photoUrls ? [photoUrls] : [])
+      };
+
+      items = [newItem, ...items];
+      closeAddModal();
+      renderItems();
+      showToast(t("toastItemAdded"));
+    }
+
+    addItemForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const files = Array.from(document.getElementById("newPhotoInput").files || []);
+      if (files.length > 0) {
+        Promise.all(files.map((file) => new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        }))).then((results) => createNewItem(results));
+      } else {
+        createNewItem([]);
+      }
+    });
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "ka" ? "en" : "ka");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightboxBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") updateLightboxSlide(lightboxIndex - 1);
+        if (e.key === "ArrowRight") updateLightboxSlide(lightboxIndex + 1);
+        return;
+      }
+      if (e.key === "Escape") {
+        if (swapModalBackdrop.classList.contains("open")) closeSwapModal();
+        if (addModalBackdrop.classList.contains("open")) closeAddModal();
+      }
+    });
+
+    applyTheme(currentTheme);
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
